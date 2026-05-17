@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>小宇的元器件管理小屋</title>
+    <title>小宇的元器件小屋</title>
     <style>
         :root {
             --primary: #2563eb;
@@ -35,6 +35,7 @@
             display: flex;
             flex-direction: column;
             justify-content: space-between;
+            z-index: 10;
         }
 
         .sidebar-top h2 {
@@ -73,6 +74,40 @@
             justify-content: space-between;
             align-items: center;
             margin-bottom: 20px;
+            background: white;
+            padding: 15px 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        /* 视图切换按钮 */
+        .view-toggle {
+            display: flex;
+            background: var(--bg-color);
+            border-radius: 5px;
+            overflow: hidden;
+            border: 1px solid #d1d5db;
+        }
+
+        .view-toggle button {
+            background: transparent;
+            border: none;
+            padding: 8px 12px;
+            cursor: pointer;
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        .view-toggle button.active {
+            background: var(--text-muted);
+            color: white;
+            font-weight: bold;
         }
 
         button.btn-primary {
@@ -89,7 +124,7 @@
             background-color: #1d4ed8;
         }
 
-        /* 卡片网格 */
+        /* ================= 视图 1：卡片网格 ================= */
         .grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
@@ -142,23 +177,94 @@
             color: var(--text-muted);
             margin-bottom: 15px;
             min-height: 40px;
+            white-space: pre-wrap;
         }
 
-        /* 数量控制器 */
+        /* ================= 视图 2：横向列表 (立创商城风格) ================= */
+        .list-view {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .list-header-row {
+            display: grid;
+            grid-template-columns: 120px 1.5fr 1.5fr 180px;
+            padding: 0 20px 10px 20px;
+            color: var(--text-muted);
+            font-weight: bold;
+            font-size: 14px;
+            border-bottom: 1px solid #d1d5db;
+            margin-bottom: 5px;
+        }
+
+        .list-item {
+            background: var(--card-bg);
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            display: grid;
+            grid-template-columns: 120px 1.5fr 1.5fr 180px;
+            padding: 15px;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .list-item-img {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            background-color: #e5e7eb;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #9ca3af;
+            font-size: 12px;
+        }
+
+        .list-col-main h3 {
+            margin: 0 0 8px 0;
+            font-size: 16px;
+            color: var(--primary);
+        }
+
+        .list-col-main .cat-tag {
+            font-size: 12px;
+            color: #4b5563;
+            background: #e5e7eb;
+            padding: 3px 8px;
+            border-radius: 4px;
+        }
+
+        .list-col-notes {
+            font-size: 13px;
+            color: #4b5563;
+            line-height: 1.6;
+            white-space: pre-wrap;
+        }
+
+        .list-col-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            align-items: flex-end;
+        }
+
+        /* ================= 通用数量控制器（可直接输入） ================= */
         .quantity-control {
             display: flex;
             align-items: center;
-            justify-content: space-between;
             background: var(--bg-color);
-            padding: 10px;
-            border-radius: 5px;
+            padding: 5px;
+            border-radius: 4px;
+            border: 1px solid #d1d5db;
         }
 
         .quantity-control button {
             background: white;
-            border: 1px solid #d1d5db;
-            width: 30px;
-            height: 30px;
+            border: none;
+            width: 28px;
+            height: 28px;
             border-radius: 4px;
             cursor: pointer;
             font-weight: bold;
@@ -168,23 +274,42 @@
             background: #e5e7eb;
         }
 
-        .quantity-text {
-            font-size: 18px;
+        .qty-input {
+            width: 50px;
+            text-align: center;
+            font-size: 16px;
             font-weight: bold;
+            border: none;
+            background: transparent;
+            outline: none;
+            color: var(--primary);
+        }
+
+        /* 隐藏输入框右侧默认的上下小箭头 */
+        .qty-input::-webkit-outer-spin-button,
+        .qty-input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
         }
 
         .delete-btn {
-            width: 100%;
             border: none;
             background: #fee2e2;
             color: #dc2626;
-            padding: 10px;
+            padding: 8px 15px;
             cursor: pointer;
             font-weight: bold;
+            border-radius: 4px;
         }
 
         .delete-btn:hover {
             background: #fca5a5;
+        }
+
+        .card .delete-btn {
+            width: 100%;
+            border-radius: 0;
+            padding: 10px;
         }
 
         /* 弹窗样式 */
@@ -198,17 +323,20 @@
             background: rgba(0, 0, 0, 0.5);
             align-items: center;
             justify-content: center;
+            z-index: 100;
         }
 
         .modal-content {
             background: white;
-            padding: 20px;
+            padding: 25px;
             border-radius: 8px;
-            width: 400px;
+            width: 450px;
         }
 
         .modal-content h3 {
             margin-top: 0;
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 10px;
         }
 
         .form-group {
@@ -219,13 +347,13 @@
             display: block;
             margin-bottom: 5px;
             font-weight: bold;
+            font-size: 14px;
         }
 
         .form-group input,
-        .form-group textarea,
-        .form-group select {
+        .form-group textarea {
             width: 100%;
-            padding: 8px;
+            padding: 10px;
             border: 1px solid #d1d5db;
             border-radius: 4px;
             box-sizing: border-box;
@@ -235,6 +363,7 @@
             display: flex;
             justify-content: flex-end;
             gap: 10px;
+            margin-top: 20px;
         }
 
         .btn-cancel {
@@ -280,11 +409,17 @@
 
     <div class="main-content">
         <div class="header">
-            <h1 id="currentCategoryTitle">全部元器件</h1>
-            <button class="btn-primary" onclick="openModal()">+ 新增元器件</button>
+            <h1 id="currentCategoryTitle" style="margin:0;">全部元器件</h1>
+            <div class="header-actions">
+                <div class="view-toggle">
+                    <button id="btnGrid" onclick="setView('grid')">🔲 卡片</button>
+                    <button id="btnList" onclick="setView('list')">📄 列表</button>
+                </div>
+                <button class="btn-primary" onclick="openModal()">+ 新增元器件</button>
+            </div>
         </div>
 
-        <div class="grid" id="inventoryGrid"></div>
+        <div id="inventoryContainer"></div>
     </div>
 
     <div class="modal" id="addModal">
@@ -296,20 +431,20 @@
             </div>
             <div class="form-group">
                 <label>分类 (可输入新分类)</label>
-                <input type="text" id="itemCategory" placeholder="例如：电阻、电源IC、驱动板" list="categoryHints">
+                <input type="text" id="itemCategory" placeholder="例如：贴片电阻、电源IC、驱动板" list="categoryHints">
                 <datalist id="categoryHints"></datalist>
             </div>
             <div class="form-group">
-                <label>当前数量</label>
+                <label>初始数量</label>
                 <input type="number" id="itemQty" value="1" min="0">
             </div>
             <div class="form-group">
-                <label>图片链接 (本地路径或网络URL)</label>
+                <label>图片链接 (选填，支持网络链接或本地路径)</label>
                 <input type="text" id="itemImage" placeholder="例如：./images/resistor.jpg">
             </div>
             <div class="form-group">
-                <label>数据手册/备注参数</label>
-                <textarea id="itemNotes" rows="3" placeholder="例如：耐压50V，1%精度..."></textarea>
+                <label>参数/描述</label>
+                <textarea id="itemNotes" rows="3" placeholder="例如：&#10;容值：100nF&#10;精度：±10%&#10;额定电压：50V"></textarea>
             </div>
             <div class="modal-actions">
                 <button class="btn-cancel" onclick="closeModal()">取消</button>
@@ -319,57 +454,105 @@
     </div>
 
     <script>
-        // 默认数据不再包含任何外部网络图片链接
         const defaultData = [
-            { id: 1, name: "TPS54560B", category: "电源IC", quantity: 15, image: "", notes: "降压转换器 (Buck Converter) - 60V, 5A" },
-            { id: 2, name: "FXL1040-150-M", category: "电感", quantity: 30, image: "", notes: "15uH 功率电感，用于电源管理系统" },
-            { id: 3, name: "10kΩ 0603 贴片", category: "阻容", quantity: 500, image: "", notes: "常用上拉/下拉电阻" }
+            { id: 1, name: "TPS54560B", category: "电源IC", quantity: 15, image: "", notes: "输入电压：4.5V~60V\n输出电流：5A\n封装：HSOP-8" },
+            { id: 2, name: "FXL1040-150-M", category: "功率电感", quantity: 30, image: "", notes: "感值：15uH\n额定电流：用于电源管理\n尺寸：10x10x4mm" },
+            { id: 3, name: "CGA0603X7R104K500...", category: "贴片电容", quantity: 500, image: "", notes: "容值：100nF\n精度：±10%\n额定电压：50V\n温度系数：X7R" }
         ];
 
         let inventory = JSON.parse(localStorage.getItem('myInventory')) || defaultData;
         let currentFilter = '全部';
+        // 读取上次使用的视图模式，默认是网格(grid)
+        let currentView = localStorage.getItem('myViewMode') || 'grid';
 
-        // 纯本地生成的离线占位图（SVG Base64格式，不需要联网）
-        const offlinePlaceholder = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='180'><rect width='100%' height='100%' fill='%23e5e7eb'/><text x='50%' y='50%' font-size='14' fill='%239ca3af' text-anchor='middle' dominant-baseline='middle'>暂无/无法加载图片</text></svg>";
+        const offlinePlaceholder = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='180'><rect width='100%' height='100%' fill='%23e5e7eb'/><text x='50%' y='50%' font-size='12' fill='%239ca3af' text-anchor='middle' dominant-baseline='middle'>暂无图片</text></svg>";
+
+        // 切换视图并保存
+        function setView(mode) {
+            currentView = mode;
+            localStorage.setItem('myViewMode', mode);
+            render();
+        }
 
         function render() {
+            // 更新视图按钮的选中状态
+            document.getElementById('btnGrid').className = currentView === 'grid' ? 'active' : '';
+            document.getElementById('btnList').className = currentView === 'list' ? 'active' : '';
+
+            // 更新侧边栏分类
             const categories = [...new Set(inventory.map(item => item.category))];
             const categoryList = document.getElementById('categoryList');
             categoryList.innerHTML = `<li class="${currentFilter === '全部' ? 'active' : ''}" onclick="filterCategory('全部')">全部元器件</li>`;
             categories.forEach(cat => {
                 categoryList.innerHTML += `<li class="${currentFilter === cat ? 'active' : ''}" onclick="filterCategory('${cat}')">${cat}</li>`;
             });
+            document.getElementById('categoryHints').innerHTML = categories.map(cat => `<option value="${cat}">`).join('');
 
-            const datalist = document.getElementById('categoryHints');
-            datalist.innerHTML = categories.map(cat => `<option value="${cat}">`).join('');
-
-            const grid = document.getElementById('inventoryGrid');
-            grid.innerHTML = '';
+            // 获取容器并清空
+            const container = document.getElementById('inventoryContainer');
+            container.innerHTML = '';
+            container.className = currentView === 'grid' ? 'grid' : 'list-view';
 
             const filteredData = currentFilter === '全部' ? inventory : inventory.filter(item => item.category === currentFilter);
 
-            filteredData.forEach(item => {
-                // 这里的 onerror 加入了 this.onerror=null，防止死循环
-                const imgTag = item.image ? `<img src="${item.image}" class="card-img" alt="${item.name}" onerror="this.onerror=null; this.src='${offlinePlaceholder}';">`
-                    : `<div class="card-img">暂无图片</div>`;
-
-                grid.innerHTML += `
-                    <div class="card">
-                        ${imgTag}
-                        <div class="card-content">
-                            <h3 class="card-title">${item.name}</h3>
-                            <span class="card-category">${item.category}</span>
-                            <div class="card-notes">${item.notes || '无备注'}</div>
-                            
-                            <div class="quantity-control">
-                                <button onclick="updateQty(${item.id}, -1)">-</button>
-                                <span class="quantity-text">${item.quantity}</span>
-                                <button onclick="updateQty(${item.id}, 1)">+</button>
-                            </div>
-                        </div>
-                        <button class="delete-btn" onclick="deleteItem(${item.id})">删除此项</button>
+            // 如果是列表模式，先插入一个表头
+            if (currentView === 'list' && filteredData.length > 0) {
+                container.innerHTML += `
+                    <div class="list-header-row">
+                        <div>产品图片</div>
+                        <div>型号/品牌/类目</div>
+                        <div>参数/描述</div>
+                        <div style="text-align: right;">库存操作</div>
                     </div>
                 `;
+            }
+
+            filteredData.forEach(item => {
+                const imgTag = item.image
+                    ? `<img src="${item.image}" class="${currentView === 'grid' ? 'card-img' : 'list-item-img'}" alt="${item.name}" onerror="this.onerror=null; this.src='${offlinePlaceholder}';">`
+                    : `<div class="${currentView === 'grid' ? 'card-img' : 'list-item-img'}">暂无图片</div>`;
+
+                // 数量控制器 HTML (带输入框)
+                // 注意 onchange 事件：输入完毕失去焦点或回车时触发 setQty 直接更新值
+                const qtyHtml = `
+                    <div class="quantity-control">
+                        <button onclick="updateQty(${item.id}, -1)">-</button>
+                        <input type="number" class="qty-input" value="${item.quantity}" onchange="setQty(${item.id}, this.value)">
+                        <button onclick="updateQty(${item.id}, 1)">+</button>
+                    </div>
+                `;
+
+                if (currentView === 'grid') {
+                    // 渲染网格卡片
+                    container.innerHTML += `
+                        <div class="card">
+                            ${imgTag}
+                            <div class="card-content">
+                                <h3 class="card-title">${item.name}</h3>
+                                <span class="card-category">${item.category}</span>
+                                <div class="card-notes">${item.notes || '-'}</div>
+                                ${qtyHtml}
+                            </div>
+                            <button class="delete-btn" onclick="deleteItem(${item.id})">删除此项</button>
+                        </div>
+                    `;
+                } else {
+                    // 渲染横向列表 (立创商城风格)
+                    container.innerHTML += `
+                        <div class="list-item">
+                            ${imgTag}
+                            <div class="list-col-main">
+                                <h3>${item.name}</h3>
+                                <span class="cat-tag">${item.category}</span>
+                            </div>
+                            <div class="list-col-notes">${item.notes || '-'}</div>
+                            <div class="list-col-actions">
+                                ${qtyHtml}
+                                <button class="delete-btn" onclick="deleteItem(${item.id})">删除</button>
+                            </div>
+                        </div>
+                    `;
+                }
             });
 
             localStorage.setItem('myInventory', JSON.stringify(inventory));
@@ -381,11 +564,23 @@
             render();
         }
 
+        // 点击加减号更新数量
         function updateQty(id, change) {
             const item = inventory.find(i => i.id === id);
             if (item) {
                 item.quantity += change;
                 if (item.quantity < 0) item.quantity = 0;
+                render();
+            }
+        }
+
+        // 直接输入更新数量
+        function setQty(id, newValue) {
+            const item = inventory.find(i => i.id === id);
+            if (item) {
+                let parsed = parseInt(newValue);
+                if (isNaN(parsed) || parsed < 0) parsed = 0; // 防呆设计，输入非法字符或负数则变为0
+                item.quantity = parsed;
                 render();
             }
         }
@@ -427,10 +622,12 @@
         function forceResetData() {
             if (confirm("确定要清空当前的旧数据缓存并恢复默认数据吗？")) {
                 localStorage.removeItem('myInventory');
+                localStorage.removeItem('myViewMode');
                 location.reload();
             }
         }
 
+        // 初始化渲染
         render();
     </script>
 </body>
