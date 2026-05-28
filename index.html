@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>小宇的元器件小屋</title>
+  <title>小宇的工作台</title>
   <style>
     /* ========== 主题变量（暖色工作台） ========== */
     :root {
@@ -16,6 +16,8 @@
       --accent-light: #fde68a;
       --accent-green: #059669;
       --accent-green-bg: #d1fae5;
+      --accent-blue: #3b82f6;
+      --accent-blue-bg: #dbeafe;
       --text-primary: #1c1917;
       --text-secondary: #78716c;
       --text-muted: #a8a29e;
@@ -27,11 +29,11 @@
       --warn-bg: #fef3c7;
       --radius: 10px;
       --radius-sm: 6px;
-      --shadow: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.03);
-      --shadow-lg: 0 8px 25px rgba(0, 0, 0, 0.08);
-      --transition: 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-      --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      --font-mono: 'JetBrains Mono', 'Consolas', 'SF Mono', monospace;
+      --shadow: 0 1px 3px rgba(0,0,0,0.04),0 1px 2px rgba(0,0,0,0.03);
+      --shadow-lg: 0 8px 25px rgba(0,0,0,0.08);
+      --transition: 0.25s cubic-bezier(0.16,1,0.3,1);
+      --font: 'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+      --font-mono: 'JetBrains Mono','Consolas','SF Mono',monospace;
     }
 
     :root[data-theme="dark"] {
@@ -44,6 +46,8 @@
       --accent-light: #78350f;
       --accent-green: #34d399;
       --accent-green-bg: #064e3b;
+      --accent-blue: #60a5fa;
+      --accent-blue-bg: #1e3a5f;
       --text-primary: #fafaf9;
       --text-secondary: #a8a29e;
       --text-muted: #78716c;
@@ -53,1017 +57,452 @@
       --danger-bg: #450a0a;
       --warn: #fbbf24;
       --warn-bg: #451a03;
-      --shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
-      --shadow-lg: 0 8px 25px rgba(0, 0, 0, 0.4);
+      --shadow: 0 1px 3px rgba(0,0,0,0.2);
+      --shadow-lg: 0 8px 25px rgba(0,0,0,0.4);
     }
 
     /* ========== 基础样式 ========== */
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    *{box-sizing:border-box;margin:0;padding:0}
 
-    body {
-      font-family: var(--font);
-      background: var(--bg-primary);
-      color: var(--text-primary);
-      display: flex;
-      min-height: 100vh;
-      transition: background var(--transition), color var(--transition);
+    body{
+      font-family:var(--font);
+      background:var(--bg-primary);
+      color:var(--text-primary);
+      display:flex;min-height:100vh;
+      transition:background var(--transition),color var(--transition);
     }
 
-    button {
-      font-family: inherit;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-    button:active { transform: scale(0.96); }
+    button{font-family:inherit;cursor:pointer;transition:all 0.15s ease}
+    button:active{transform:scale(0.96)}
 
-    input, textarea, select {
-      font-family: inherit;
-      outline: none;
-      transition: border-color 0.2s, box-shadow 0.2s;
-    }
-    input:focus, textarea:focus, select:focus {
-      border-color: var(--accent) !important;
-      box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.12);
-    }
+    input,textarea,select{font-family:inherit;outline:none;transition:border-color 0.2s,box-shadow 0.2s}
+    input:focus,textarea:focus,select:focus{border-color:var(--accent)!important;box-shadow:0 0 0 3px rgba(217,119,6,0.12)}
 
-    /* ========== 滚动条 ========== */
-    ::-webkit-scrollbar { width: 6px; }
-    ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
-    ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+    ::-webkit-scrollbar{width:6px}
+    ::-webkit-scrollbar-track{background:transparent}
+    ::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
+    ::-webkit-scrollbar-thumb:hover{background:var(--text-muted)}
 
     /* ========== 侧边栏 ========== */
-    .sidebar {
-      width: 240px;
-      min-width: 240px;
-      background: var(--bg-secondary);
-      height: 100vh;
-      position: sticky;
-      top: 0;
-      padding: 20px 16px;
-      display: flex;
-      flex-direction: column;
-      border-right: 1px solid var(--border);
-      overflow-y: auto;
-      transition: background var(--transition);
+    .sidebar{
+      width:240px;min-width:240px;
+      background:var(--bg-secondary);
+      height:100vh;position:sticky;top:0;
+      padding:20px 16px;
+      display:flex;flex-direction:column;
+      border-right:1px solid var(--border);
+      overflow-y:auto;
+      transition:background var(--transition);
     }
 
-    .sidebar-header {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding-bottom: 18px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 16px;
+    .sidebar-header{
+      display:flex;align-items:center;gap:10px;
+      padding-bottom:18px;
+      border-bottom:1px solid var(--border);
+      margin-bottom:12px;
     }
 
-    .sidebar-header .logo {
-      width: 36px;
-      height: 36px;
-      background: var(--accent);
-      border-radius: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 18px;
-      color: white;
-      flex-shrink: 0;
+    .sidebar-header .logo{
+      width:36px;height:36px;
+      background:var(--accent);
+      border-radius:8px;
+      display:flex;align-items:center;justify-content:center;
+      font-size:18px;color:white;flex-shrink:0;
     }
 
-    .sidebar-header h2 {
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--text-primary);
-      letter-spacing: 0.3px;
-    }
-    .sidebar-header .sub {
-      font-size: 11px;
-      color: var(--text-muted);
-      font-weight: 400;
+    .sidebar-header h2{font-size:15px;font-weight:700;color:var(--text-primary);letter-spacing:0.3px}
+    .sidebar-header .sub{font-size:11px;color:var(--text-muted);font-weight:400}
+
+    .mode-tabs{
+      display:grid;grid-template-columns:1fr 1fr;
+      gap:4px;margin-bottom:12px;
     }
 
-    .sidebar-section-label {
-      font-size: 10px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-      color: var(--text-muted);
-      margin: 16px 0 8px 8px;
+    .mode-tab{
+      padding:8px 6px;
+      border:1px solid var(--border);
+      border-radius:var(--radius-sm);
+      background:var(--card-bg);
+      color:var(--text-secondary);
+      font-size:12px;font-weight:600;
+      text-align:center;
+      cursor:pointer;
+      white-space:nowrap;
+    }
+    .mode-tab:hover{border-color:var(--accent);color:var(--text-primary)}
+    .mode-tab.active{background:var(--accent);border-color:var(--accent);color:white}
+
+    .sidebar-section-label{
+      font-size:10px;font-weight:700;
+      text-transform:uppercase;letter-spacing:0.8px;
+      color:var(--text-muted);
+      margin:16px 0 8px 8px;
     }
 
-    .category-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
+    .category-list{list-style:none;display:flex;flex-direction:column;gap:2px}
 
-    .category-list li {
-      padding: 8px 10px;
-      border-radius: var(--radius-sm);
-      cursor: pointer;
-      font-size: 13px;
-      color: var(--text-secondary);
-      transition: all 0.15s ease;
-      display: flex;
-      align-items: center;
-      gap: 8px;
+    .category-list li{
+      padding:8px 10px;border-radius:var(--radius-sm);
+      cursor:pointer;font-size:13px;
+      color:var(--text-secondary);
+      transition:all 0.15s ease;
+      display:flex;align-items:center;gap:8px;
     }
-    .category-list li .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      flex-shrink: 0;
-      opacity: 0.5;
-    }
-    .category-list li:hover {
-      background: var(--card-bg);
-      color: var(--text-primary);
-    }
-    .category-list li.active {
-      background: var(--accent);
-      color: white !important;
-      font-weight: 600;
-    }
-    .category-list li.active .dot { opacity: 1; background: white !important; }
+    .category-list li .dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;opacity:0.5}
+    .category-list li:hover{background:var(--card-bg);color:var(--text-primary)}
+    .category-list li.active{background:var(--accent);color:white!important;font-weight:600}
+    .category-list li.active .dot{opacity:1;background:white!important}
 
-    /* 图表区域 */
-    .chart-section {
-      margin-top: auto;
-      padding-top: 16px;
-      border-top: 1px solid var(--border);
-    }
+    .chart-section{margin-top:auto;padding-top:16px;border-top:1px solid var(--border)}
 
-    .chart-toggle {
-      background: none;
-      border: none;
-      color: var(--text-secondary);
-      font-size: 12px;
-      font-weight: 600;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 8px;
-      border-radius: var(--radius-sm);
-      width: 100%;
+    .chart-toggle{
+      background:none;border:none;
+      color:var(--text-secondary);font-size:12px;font-weight:600;
+      display:flex;align-items:center;gap:6px;
+      padding:6px 8px;border-radius:var(--radius-sm);width:100%;
     }
-    .chart-toggle:hover { background: var(--card-bg); color: var(--text-primary); }
+    .chart-toggle:hover{background:var(--card-bg);color:var(--text-primary)}
 
-    .chart-container {
-      margin-top: 10px;
-      transition: all 0.3s ease;
-      overflow: hidden;
-    }
-    .chart-container.hidden { max-height: 0; opacity: 0; margin-top: 0; }
+    .chart-container{margin-top:10px;transition:all 0.3s ease;overflow:hidden}
+    .chart-container.hidden{max-height:0;opacity:0;margin-top:0}
 
-    .donut-wrapper {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-    .donut-wrapper svg { flex-shrink: 0; }
+    .donut-wrapper{display:flex;align-items:center;gap:12px}
+    .donut-wrapper svg{flex-shrink:0}
 
-    .chart-legend {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      font-size: 11px;
-      color: var(--text-secondary);
-      flex: 1;
-      min-width: 0;
-    }
-    .chart-legend .legend-item {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .chart-legend .legend-item .swatch {
-      width: 8px;
-      height: 8px;
-      border-radius: 2px;
-      flex-shrink: 0;
-    }
-    .chart-legend .legend-item .count {
-      margin-left: auto;
-      font-weight: 600;
-      color: var(--text-primary);
-    }
+    .chart-legend{display:flex;flex-direction:column;gap:4px;font-size:11px;color:var(--text-secondary);flex:1;min-width:0}
+    .chart-legend .legend-item{display:flex;align-items:center;gap:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .chart-legend .legend-item .swatch{width:8px;height:8px;border-radius:2px;flex-shrink:0}
+    .chart-legend .legend-item .count{margin-left:auto;font-weight:600;color:var(--text-primary)}
 
-    .sidebar-footer {
-      margin-top: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
+    .sidebar-footer{margin-top:12px;display:flex;flex-direction:column;gap:6px}
 
-    .sidebar-footer button {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      color: var(--text-secondary);
-      padding: 7px 10px;
-      border-radius: var(--radius-sm);
-      font-size: 12px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      transition: all 0.15s;
+    .sidebar-footer button{
+      background:var(--card-bg);border:1px solid var(--border);
+      color:var(--text-secondary);padding:7px 10px;
+      border-radius:var(--radius-sm);font-size:12px;
+      display:flex;align-items:center;gap:6px;
     }
-    .sidebar-footer button:hover {
-      color: var(--text-primary);
-      border-color: var(--accent);
-    }
-    .sidebar-footer button.danger:hover {
-      border-color: var(--danger);
-      color: var(--danger);
-    }
+    .sidebar-footer button:hover{color:var(--text-primary);border-color:var(--accent)}
+    .sidebar-footer button.danger:hover{border-color:var(--danger);color:var(--danger)}
 
     /* ========== 主内容 ========== */
-    .main-content {
-      flex: 1;
-      padding: 20px 28px 40px;
-      max-width: 1400px;
-      transition: background var(--transition);
-    }
+    .main-content{flex:1;padding:20px 28px 40px;max-width:1400px;transition:background var(--transition)}
 
     /* 统计条 */
-    .stats-bar {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 10px;
-      margin-bottom: 18px;
-    }
+    .stats-bar{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:18px}
 
-    .stat-card {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 12px 16px;
-      transition: all var(--transition);
+    .stat-card{
+      background:var(--card-bg);border:1px solid var(--border);
+      border-radius:var(--radius);padding:12px 16px;
+      transition:all var(--transition);
     }
-    .stat-card:hover { box-shadow: var(--shadow); }
-    .stat-card .stat-label {
-      font-size: 11px;
-      color: var(--text-muted);
-      font-weight: 500;
-      margin-bottom: 4px;
-    }
-    .stat-card .stat-value {
-      font-size: 18px;
-      font-weight: 700;
-      font-family: var(--font-mono);
-      color: var(--text-primary);
-    }
-    .stat-card .stat-value.accent { color: var(--accent); }
-    .stat-card .stat-value.green { color: var(--accent-green); }
-    .stat-card .stat-value.danger { color: var(--danger); }
-    .stat-card.warn { border-color: var(--warn); background: var(--warn-bg); }
+    .stat-card:hover{box-shadow:var(--shadow)}
+    .stat-card .stat-label{font-size:11px;color:var(--text-muted);font-weight:500;margin-bottom:4px}
+    .stat-card .stat-value{font-size:18px;font-weight:700;font-family:var(--font-mono);color:var(--text-primary)}
+    .stat-card .stat-value.accent{color:var(--accent)}
+    .stat-card .stat-value.green{color:var(--accent-green)}
+    .stat-card .stat-value.blue{color:var(--accent-blue)}
+    .stat-card .stat-value.danger{color:var(--danger)}
+    .stat-card.warn{border-color:var(--warn);background:var(--warn-bg)}
 
     /* 工具栏 */
-    .toolbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 18px;
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 10px 18px;
-      flex-wrap: wrap;
+    .toolbar{
+      display:flex;align-items:center;justify-content:space-between;gap:12px;
+      margin-bottom:18px;
+      background:var(--card-bg);border:1px solid var(--border);
+      border-radius:var(--radius);padding:10px 18px;flex-wrap:wrap;
     }
 
-    .toolbar-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
+    .toolbar-left{display:flex;align-items:center;gap:12px}
+
+    .toolbar-title h1{font-size:17px;font-weight:700}
+    .toolbar-title .count-badge{
+      font-size:12px;font-weight:500;color:var(--text-muted);
+      background:var(--bg-primary);padding:2px 8px;
+      border-radius:10px;margin-left:6px;
+    }
+    .toolbar-title .mode-badge{
+      font-size:10px;font-weight:600;
+      padding:2px 8px;border-radius:10px;margin-left:6px;
+    }
+    .toolbar-title .mode-badge.comp{background:var(--accent-light);color:var(--accent)}
+    .toolbar-title .mode-badge.tool{background:var(--accent-blue-bg);color:var(--accent-blue)}
+    :root[data-theme="dark"] .toolbar-title .mode-badge.comp{background:rgba(217,119,6,0.25)}
+    :root[data-theme="dark"] .toolbar-title .mode-badge.tool{background:rgba(59,130,246,0.25)}
+
+    .toolbar-center{display:flex;align-items:center;gap:8px;flex:1;max-width:320px}
+
+    .search-box{position:relative;flex:1}
+    .search-box .search-icon{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--text-muted);font-size:13px;pointer-events:none}
+    .search-box input{
+      width:100%;padding:7px 10px 7px 32px;
+      border:1px solid var(--border);border-radius:20px;
+      background:var(--bg-primary);font-size:13px;color:var(--text-primary);
     }
 
-    .toolbar-title h1 {
-      font-size: 17px;
-      font-weight: 700;
-    }
-    .toolbar-title .count-badge {
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--text-muted);
-      background: var(--bg-primary);
-      padding: 2px 8px;
-      border-radius: 10px;
-      margin-left: 6px;
+    .toolbar-right{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+
+    .toolbar-right button,.toolbar-right .sort-select{height:32px}
+
+    .sort-select{
+      padding:0 24px 0 10px;
+      border:1px solid var(--border);border-radius:var(--radius-sm);
+      background:var(--bg-primary);color:var(--text-primary);
+      font-size:12px;appearance:none;
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2378716c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat:no-repeat;background-position:right 6px center;
+      cursor:pointer;
     }
 
-    .toolbar-center {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex: 1;
-      max-width: 320px;
+    .btn-icon{
+      background:var(--bg-primary);border:1px solid var(--border);
+      border-radius:var(--radius-sm);padding:0 10px;
+      font-size:12px;color:var(--text-secondary);
+      display:inline-flex;align-items:center;gap:4px;
+      white-space:nowrap;
     }
+    .btn-icon:hover{border-color:var(--accent);color:var(--accent)}
+    .btn-icon.active{background:var(--accent);border-color:var(--accent);color:white}
+    .btn-icon.primary{background:var(--accent);border-color:var(--accent);color:white}
+    .btn-icon.primary:hover{background:var(--accent-hover);border-color:var(--accent-hover)}
+    .btn-icon .badge{background:var(--danger);color:white;font-size:9px;font-weight:700;padding:1px 5px;border-radius:6px;margin-left:2px}
 
-    .search-box {
-      position: relative;
-      flex: 1;
-    }
-    .search-box .search-icon {
-      position: absolute;
-      left: 10px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: var(--text-muted);
-      font-size: 13px;
-      pointer-events: none;
-    }
-    .search-box input {
-      width: 100%;
-      padding: 7px 10px 7px 32px;
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      background: var(--bg-primary);
-      font-size: 13px;
-      color: var(--text-primary);
-    }
-
-    .toolbar-right {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .toolbar-right button,
-    .toolbar-right .sort-select {
-      height: 32px;
-    }
-
-    .sort-select {
-      padding: 0 24px 0 10px;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      background: var(--bg-primary);
-      color: var(--text-primary);
-      font-size: 12px;
-      appearance: none;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2378716c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
-      background-repeat: no-repeat;
-      background-position: right 6px center;
-      cursor: pointer;
-    }
-
-    .btn-icon {
-      background: var(--bg-primary);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 0 10px;
-      font-size: 12px;
-      color: var(--text-secondary);
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      white-space: nowrap;
-    }
-    .btn-icon:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-    .btn-icon.active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: white;
-    }
-    .btn-icon.primary {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: white;
-    }
-    .btn-icon.primary:hover {
-      background: var(--accent-hover);
-      border-color: var(--accent-hover);
-    }
-
-    .btn-icon .badge {
-      background: var(--danger);
-      color: white;
-      font-size: 9px;
-      font-weight: 700;
-      padding: 1px 5px;
-      border-radius: 6px;
-      margin-left: 2px;
-    }
-
-    /* 视图切换 */
-    .view-toggle {
-      display: flex;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      overflow: hidden;
-    }
-    .view-toggle button {
-      background: var(--bg-primary);
-      border: none;
-      padding: 0 10px;
-      height: 32px;
-      font-size: 12px;
-      color: var(--text-muted);
-    }
-    .view-toggle button.active {
-      background: var(--card-bg);
-      color: var(--text-primary);
-      font-weight: 600;
-      box-shadow: inset 0 1px 3px rgba(0,0,0,0.06);
-    }
-    .view-toggle button:not(:last-child) { border-right: 1px solid var(--border); }
+    .view-toggle{display:flex;border:1px solid var(--border);border-radius:var(--radius-sm);overflow:hidden}
+    .view-toggle button{background:var(--bg-primary);border:none;padding:0 10px;height:32px;font-size:12px;color:var(--text-muted)}
+    .view-toggle button.active{background:var(--card-bg);color:var(--text-primary);font-weight:600;box-shadow:inset 0 1px 3px rgba(0,0,0,0.06)}
+    .view-toggle button:not(:last-child){border-right:1px solid var(--border)}
 
     /* ========== 批量操作栏 ========== */
-    .batch-bar {
-      display: none;
-      align-items: center;
-      gap: 10px;
-      padding: 10px 18px;
-      background: var(--accent);
-      color: white;
-      border-radius: var(--radius);
-      margin-bottom: 14px;
-      font-size: 13px;
-      animation: slideDown 0.25s ease;
+    .batch-bar{
+      display:none;align-items:center;gap:10px;
+      padding:10px 18px;
+      background:var(--accent);color:white;
+      border-radius:var(--radius);margin-bottom:14px;
+      font-size:13px;animation:slideDown 0.25s ease;
     }
-    .batch-bar.visible { display: flex; }
-    .batch-bar .count { font-weight: 700; }
-    .batch-bar button {
-      background: rgba(255,255,255,0.2);
-      border: 1px solid rgba(255,255,255,0.3);
-      color: white;
-      padding: 4px 12px;
-      border-radius: var(--radius-sm);
-      font-size: 12px;
-      font-weight: 500;
-    }
-    .batch-bar button:hover { background: rgba(255,255,255,0.3); }
-    .batch-bar button.danger { background: rgba(220,38,38,0.5); border-color: rgba(220,38,38,0.4); }
-    .batch-bar button.danger:hover { background: rgba(220,38,38,0.7); }
-    .batch-bar .spacer { flex: 1; }
-    .batch-bar .close-btn {
-      background: none;
-      border: none;
-      color: rgba(255,255,255,0.7);
-      font-size: 18px;
-      padding: 0 4px;
-    }
-    .batch-bar .close-btn:hover { color: white; }
+    .batch-bar.visible{display:flex}
+    .batch-bar .count{font-weight:700}
+    .batch-bar button{background:rgba(255,255,255,0.2);border:1px solid rgba(255,255,255,0.3);color:white;padding:4px 12px;border-radius:var(--radius-sm);font-size:12px;font-weight:500}
+    .batch-bar button:hover{background:rgba(255,255,255,0.3)}
+    .batch-bar button.danger{background:rgba(220,38,38,0.5);border-color:rgba(220,38,38,0.4)}
+    .batch-bar button.danger:hover{background:rgba(220,38,38,0.7)}
+    .batch-bar .spacer{flex:1}
+    .batch-bar .close-btn{background:none;border:none;color:rgba(255,255,255,0.7);font-size:18px;padding:0 4px}
+    .batch-bar .close-btn:hover{color:white}
 
     /* ========== 撤销 Toast ========== */
-    .undo-toast {
-      position: fixed;
-      bottom: 24px;
-      right: 24px;
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 12px 18px;
-      box-shadow: var(--shadow-lg);
-      display: none;
-      align-items: center;
-      gap: 12px;
-      font-size: 13px;
-      z-index: 200;
-      animation: fadeInUp 0.3s ease;
+    .undo-toast{
+      position:fixed;bottom:24px;right:24px;
+      background:var(--card-bg);border:1px solid var(--border);
+      border-radius:var(--radius);padding:12px 18px;
+      box-shadow:var(--shadow-lg);
+      display:none;align-items:center;gap:12px;
+      font-size:13px;z-index:200;
+      animation:fadeInUp 0.3s ease;
     }
-    .undo-toast.visible { display: flex; }
-    .undo-toast button {
-      background: var(--accent);
-      border: none;
-      color: white;
-      padding: 4px 12px;
-      border-radius: var(--radius-sm);
-      font-size: 12px;
-      font-weight: 600;
-    }
-    .undo-toast button:hover { background: var(--accent-hover); }
+    .undo-toast.visible{display:flex}
+    .undo-toast button{background:var(--accent);border:none;color:white;padding:4px 12px;border-radius:var(--radius-sm);font-size:12px;font-weight:600}
+    .undo-toast button:hover{background:var(--accent-hover)}
 
     /* ========== 视图：网格 ========== */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-      gap: 12px;
-    }
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
 
-    .card {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-      transition: all 0.2s ease;
-      animation: fadeInUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
-      position: relative;
+    .card{
+      background:var(--card-bg);border:1px solid var(--border);
+      border-radius:var(--radius);overflow:hidden;
+      transition:all 0.2s ease;
+      animation:fadeInUp 0.35s cubic-bezier(0.16,1,0.3,1) both;
+      position:relative;
     }
-    .card:hover {
-      transform: translateY(-3px);
-      box-shadow: var(--shadow-lg);
-    }
+    .card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg)}
 
-    .card .pin-btn {
-      position: absolute;
-      top: 8px;
-      right: 8px;
-      background: rgba(0,0,0,0.35);
-      backdrop-filter: blur(4px);
-      border: none;
-      color: rgba(255,255,255,0.6);
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
-      font-size: 13px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      z-index: 2;
-      transition: all 0.2s;
+    .card .pin-btn{
+      position:absolute;top:8px;right:8px;
+      background:rgba(0,0,0,0.35);backdrop-filter:blur(4px);
+      border:none;color:rgba(255,255,255,0.6);
+      width:26px;height:26px;border-radius:50%;
+      font-size:13px;
+      display:flex;align-items:center;justify-content:center;
+      cursor:pointer;z-index:2;
     }
-    .card .pin-btn:hover { background: rgba(0,0,0,0.5); }
-    .card .pin-btn.pinned { color: var(--accent); background: rgba(217,119,6,0.3); }
+    .card .pin-btn:hover{background:rgba(0,0,0,0.5)}
+    .card .pin-btn.pinned{color:var(--accent);background:rgba(217,119,6,0.3)}
 
-    .card .img-area {
-      width: 100%;
-      height: 130px;
-      background: var(--bg-primary);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      position: relative;
+    .card .img-area{
+      width:100%;height:130px;
+      background:var(--bg-primary);
+      display:flex;align-items:center;justify-content:center;
+      overflow:hidden;position:relative;
     }
-    .card .img-area img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-    .card .img-area .no-img {
-      color: var(--text-muted);
-      font-size: 28px;
-      opacity: 0.4;
-    }
+    .card .img-area img{width:100%;height:100%;object-fit:cover}
+    .card .img-area .no-img{color:var(--text-muted);font-size:28px;opacity:0.4}
 
-    .card .card-body {
-      padding: 12px 14px 10px;
-    }
+    .card .card-body{padding:12px 14px 10px}
 
-    .card .card-title-row {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      margin-bottom: 4px;
-    }
-    .card .card-name {
-      font-size: 14px;
-      font-weight: 700;
-      font-family: var(--font-mono);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
+    .card .card-title-row{display:flex;align-items:center;gap:6px;margin-bottom:4px}
+    .card .card-name{font-size:14px;font-weight:700;font-family:var(--font-mono);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
-    .card .card-cat {
-      font-size: 10px;
-      color: var(--accent);
-      background: var(--accent-light);
-      padding: 1px 6px;
-      border-radius: 3px;
-      font-weight: 600;
-      display: inline-block;
-      margin-bottom: 6px;
-    }
-    :root[data-theme="dark"] .card .card-cat { background: rgba(217,119,6,0.2); }
+    .card .card-cat{font-size:10px;color:var(--accent);background:var(--accent-light);padding:1px 6px;border-radius:3px;font-weight:600;display:inline-block;margin-bottom:6px}
+    :root[data-theme="dark"] .card .card-cat{background:rgba(217,119,6,0.2)}
 
-    .card .card-notes {
-      font-size: 11px;
-      color: var(--text-muted);
-      line-height: 1.5;
-      margin-bottom: 10px;
-      min-height: 32px;
-      white-space: pre-wrap;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
+    .card .card-type-badge{font-size:9px;font-weight:700;padding:1px 6px;border-radius:3px;margin-left:4px;vertical-align:middle}
+    .card .card-type-badge.tool{background:var(--accent-blue-bg);color:var(--accent-blue)}
+    .card .card-type-badge.consumable{background:var(--accent-green-bg);color:var(--accent-green)}
 
-    .card .card-qty {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .card .card-qty button {
-      width: 26px;
-      height: 26px;
-      border: 1px solid var(--border);
-      background: var(--bg-primary);
-      border-radius: 4px;
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--text-secondary);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .card .card-qty button:hover {
-      background: var(--card-bg);
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-    .card .card-qty input {
-      width: 44px;
-      text-align: center;
-      font-size: 15px;
-      font-weight: 700;
-      font-family: var(--font-mono);
-      border: 1px solid var(--border);
-      border-radius: 4px;
-      background: transparent;
-      color: var(--text-primary);
-      padding: 2px;
-    }
-    .card .card-qty input::-webkit-outer-spin-button,
-    .card .card-qty input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+    .card .card-notes{font-size:11px;color:var(--text-muted);line-height:1.5;margin-bottom:8px;min-height:32px;white-space:pre-wrap;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 
-    .card .card-qty.low input { color: var(--danger); }
-    .card .card-qty.low button { border-color: var(--danger); color: var(--danger); }
+    /* ========== 耗材进度条 ========== */
+    .consumable-progress{margin-bottom:10px}
+    .consumable-progress .progress-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+    .consumable-progress .progress-header .progress-label{font-size:10px;color:var(--text-muted);font-weight:500}
+    .consumable-progress .progress-header .progress-pct{font-size:11px;font-weight:700;font-family:var(--font-mono)}
+    .consumable-progress .progress-bar-bg{width:100%;height:8px;background:var(--bg-primary);border-radius:4px;overflow:hidden}
+    .consumable-progress .progress-bar-fill{height:100%;border-radius:4px;transition:width 0.5s ease}
+    .consumable-progress .progress-detail{font-size:10px;color:var(--text-muted);margin-top:3px;font-family:var(--font-mono)}
 
-    .card .card-footer {
-      display: flex;
-      border-top: 1px solid var(--border-light);
-    }
-    .card .card-footer button {
-      flex: 1;
-      border: none;
-      background: transparent;
-      padding: 8px;
-      font-size: 11px;
-      font-weight: 500;
-      color: var(--text-secondary);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-    }
-    .card .card-footer button:hover { background: var(--bg-primary); }
-    .card .card-footer button.danger:hover { color: var(--danger); }
-    .card .card-footer button:not(:last-child) { border-right: 1px solid var(--border-light); }
+    .card .card-qty{display:flex;align-items:center;gap:6px}
+    .card .card-qty button{width:26px;height:26px;border:1px solid var(--border);background:var(--bg-primary);border-radius:4px;font-size:14px;font-weight:700;color:var(--text-secondary);display:flex;align-items:center;justify-content:center}
+    .card .card-qty button:hover{background:var(--card-bg);border-color:var(--accent);color:var(--accent)}
+    .card .card-qty input{width:44px;text-align:center;font-size:15px;font-weight:700;font-family:var(--font-mono);border:1px solid var(--border);border-radius:4px;background:transparent;color:var(--text-primary);padding:2px}
+    .card .card-qty input::-webkit-outer-spin-button,.card .card-qty input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+    .card .card-qty.low input{color:var(--danger)}
+    .card .card-qty.low button{border-color:var(--danger);color:var(--danger)}
 
-    /* 选中模式 */
-    .card .select-overlay {
-      position: absolute;
-      top: 6px;
-      left: 6px;
-      z-index: 3;
-      display: none;
-    }
-    body.select-mode .card .select-overlay { display: block; }
-    .card .select-overlay input[type="checkbox"] {
-      width: 18px;
-      height: 18px;
-      accent-color: var(--accent);
-      cursor: pointer;
-    }
-    .card.selected {
-      outline: 2px solid var(--accent);
-      outline-offset: -2px;
-    }
+    .card .card-footer{display:flex;border-top:1px solid var(--border-light)}
+    .card .card-footer button{flex:1;border:none;background:transparent;padding:8px;font-size:11px;font-weight:500;color:var(--text-secondary);display:flex;align-items:center;justify-content:center;gap:4px}
+    .card .card-footer button:hover{background:var(--bg-primary)}
+    .card .card-footer button.danger:hover{color:var(--danger)}
+    .card .card-footer button:not(:last-child){border-right:1px solid var(--border-light)}
 
-    .card .price-tag {
-      position: absolute;
-      bottom: 44px;
-      right: 8px;
-      font-size: 10px;
-      color: var(--text-muted);
-      background: var(--bg-primary);
-      padding: 1px 6px;
-      border-radius: 3px;
-    }
+    .card .card-footer button.usage-btn:hover{color:var(--accent-blue);background:var(--accent-blue-bg)}
 
-    .card .low-badge {
-      font-size: 9px;
-      font-weight: 700;
-      color: white;
-      background: var(--danger);
-      padding: 1px 5px;
-      border-radius: 3px;
-      flex-shrink: 0;
-    }
+    .card .select-overlay{position:absolute;top:6px;left:6px;z-index:3;display:none}
+    body.select-mode .card .select-overlay{display:block}
+    .card .select-overlay input[type="checkbox"]{width:18px;height:18px;accent-color:var(--accent);cursor:pointer}
+    .card.selected{outline:2px solid var(--accent);outline-offset:-2px}
+
+    .card .low-badge{font-size:9px;font-weight:700;color:white;background:var(--danger);padding:1px 5px;border-radius:3px;flex-shrink:0}
 
     /* ========== 视图：列表 ========== */
-    .list-view {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
+    .list-view{display:flex;flex-direction:column;gap:6px}
 
-    .list-header {
-      display: grid;
-      grid-template-columns: 28px 70px 1.5fr 1fr 2fr 80px 100px;
-      padding: 8px 14px;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--text-muted);
-      border-bottom: 1px solid var(--border);
-      gap: 10px;
-      align-items: center;
-    }
+    .list-header{display:grid;grid-template-columns:28px 70px 1.5fr 1fr 2fr 90px 110px;padding:8px 14px;font-size:11px;font-weight:700;color:var(--text-muted);border-bottom:1px solid var(--border);gap:10px;align-items:center}
 
-    .list-item {
-      display: grid;
-      grid-template-columns: 28px 70px 1.5fr 1fr 2fr 80px 100px;
-      padding: 8px 14px;
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      gap: 10px;
-      align-items: center;
-      animation: fadeInUp 0.3s ease both;
-      transition: all 0.15s;
-    }
-    .list-item:hover {
-      border-color: var(--accent);
-      box-shadow: var(--shadow);
-    }
-    .list-item.selected {
-      border-color: var(--accent);
-      background: rgba(217,119,6,0.04);
-    }
-    body.select-mode .list-item .select-check { display: block; }
+    .list-item{display:grid;grid-template-columns:28px 70px 1.5fr 1fr 2fr 90px 110px;padding:8px 14px;background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius-sm);gap:10px;align-items:center;animation:fadeInUp 0.3s ease both;transition:all 0.15s}
+    .list-item:hover{border-color:var(--accent);box-shadow:var(--shadow)}
+    .list-item.selected{border-color:var(--accent);background:rgba(217,119,6,0.04)}
+    body.select-mode .list-item .select-check{display:block}
 
-    .list-item .select-check {
-      display: none;
-      text-align: center;
-    }
-    .list-item .select-check input {
-      width: 16px;
-      height: 16px;
-      accent-color: var(--accent);
-      cursor: pointer;
-    }
+    .list-item .select-check{display:none;text-align:center}
+    .list-item .select-check input{width:16px;height:16px;accent-color:var(--accent);cursor:pointer}
 
-    .list-item .li-img {
-      width: 56px;
-      height: 56px;
-      border-radius: 4px;
-      background: var(--bg-primary);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-    }
-    .list-item .li-img img { width: 100%; height: 100%; object-fit: cover; }
-    .list-item .li-img .no-img { font-size: 20px; opacity: 0.3; }
+    .list-item .li-img{width:56px;height:56px;border-radius:4px;background:var(--bg-primary);display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+    .list-item .li-img img{width:100%;height:100%;object-fit:cover}
+    .list-item .li-img .no-img{font-size:20px;opacity:0.3}
 
-    .list-item .li-name {
-      font-family: var(--font-mono);
-      font-weight: 700;
-      font-size: 13px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .list-item .li-name .low-badge {
-      font-size: 9px;
-      font-weight: 700;
-      color: white;
-      background: var(--danger);
-      padding: 1px 5px;
-      border-radius: 3px;
-      margin-left: 4px;
-    }
-    .list-item .li-name .pin-indicator {
-      color: var(--accent);
-      margin-left: 4px;
-    }
+    .list-item .li-name{font-family:var(--font-mono);font-weight:700;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .list-item .li-name .low-badge{font-size:9px;font-weight:700;color:white;background:var(--danger);padding:1px 5px;border-radius:3px;margin-left:4px}
+    .list-item .li-name .pin-indicator{color:var(--accent);margin-left:4px}
 
-    .list-item .li-cat {
-      font-size: 11px;
-      color: var(--accent);
-      background: var(--accent-light);
-      padding: 1px 6px;
-      border-radius: 3px;
-      display: inline-block;
-      font-weight: 500;
-    }
-    :root[data-theme="dark"] .list-item .li-cat { background: rgba(217,119,6,0.2); }
+    .list-item .li-cat{font-size:11px;color:var(--accent);background:var(--accent-light);padding:1px 6px;border-radius:3px;display:inline-block;font-weight:500}
+    :root[data-theme="dark"] .list-item .li-cat{background:rgba(217,119,6,0.2)}
 
-    .list-item .li-notes {
-      font-size: 11px;
-      color: var(--text-muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
+    .list-item .li-notes{font-size:11px;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
-    .list-item .li-qty {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-    }
-    .list-item .li-qty button {
-      width: 24px;
-      height: 24px;
-      border: 1px solid var(--border);
-      background: var(--bg-primary);
-      border-radius: 3px;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--text-secondary);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .list-item .li-qty button:hover { border-color: var(--accent); color: var(--accent); }
-    .list-item .li-qty input {
-      width: 40px;
-      text-align: center;
-      font-size: 14px;
-      font-weight: 700;
-      font-family: var(--font-mono);
-      border: 1px solid var(--border);
-      border-radius: 3px;
-      background: transparent;
-      color: var(--text-primary);
-      padding: 2px;
-    }
-    .list-item .li-qty input::-webkit-outer-spin-button,
-    .list-item .li-qty input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
-    .list-item .li-qty.low input { color: var(--danger); }
+    .list-item .li-meta{display:flex;flex-direction:column;gap:2px}
+    .list-item .li-meta .mini-bar{width:100%;height:5px;background:var(--bg-primary);border-radius:3px;overflow:hidden}
+    .list-item .li-meta .mini-bar-fill{height:100%;border-radius:3px}
 
-    .list-item .li-actions {
-      display: flex;
-      gap: 4px;
-      justify-content: flex-end;
-    }
-    .list-item .li-actions button {
-      border: none;
-      background: transparent;
-      padding: 4px 8px;
-      font-size: 11px;
-      border-radius: 4px;
-      color: var(--text-secondary);
-    }
-    .list-item .li-actions button:hover { background: var(--bg-primary); }
-    .list-item .li-actions button.danger:hover { color: var(--danger); }
+    .list-item .li-qty{display:flex;align-items:center;gap:4px}
+    .list-item .li-qty button{width:24px;height:24px;border:1px solid var(--border);background:var(--bg-primary);border-radius:3px;font-size:13px;font-weight:700;color:var(--text-secondary);display:flex;align-items:center;justify-content:center}
+    .list-item .li-qty button:hover{border-color:var(--accent);color:var(--accent)}
+    .list-item .li-qty input{width:40px;text-align:center;font-size:14px;font-weight:700;font-family:var(--font-mono);border:1px solid var(--border);border-radius:3px;background:transparent;color:var(--text-primary);padding:2px}
+    .list-item .li-qty input::-webkit-outer-spin-button,.list-item .li-qty input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+    .list-item .li-qty.low input{color:var(--danger)}
 
-    .list-item .li-price {
-      font-size: 12px;
-      color: var(--text-secondary);
-      font-family: var(--font-mono);
-      text-align: right;
-    }
+    .list-item .li-actions{display:flex;gap:4px;justify-content:flex-end}
+    .list-item .li-actions button{border:none;background:transparent;padding:4px 8px;font-size:11px;border-radius:4px;color:var(--text-secondary)}
+    .list-item .li-actions button:hover{background:var(--bg-primary)}
+    .list-item .li-actions button.danger:hover{color:var(--danger)}
+    .list-item .li-actions button.usage:hover{color:var(--accent-blue)}
 
     /* ========== 弹窗 ========== */
-    .modal {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.5);
-      align-items: center;
-      justify-content: center;
-      z-index: 100;
-      backdrop-filter: blur(4px);
-    }
-    .modal.visible { display: flex; }
+    .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);align-items:center;justify-content:center;z-index:100;backdrop-filter:blur(4px)}
+    .modal.visible{display:flex}
 
-    .modal-content {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 24px;
-      width: 440px;
-      max-width: 90vw;
-      max-height: 90vh;
-      overflow-y: auto;
-      box-shadow: var(--shadow-lg);
-      animation: fadeInUp 0.25s ease;
+    .modal-content{
+      background:var(--card-bg);border:1px solid var(--border);
+      border-radius:12px;padding:24px;
+      width:440px;max-width:90vw;max-height:90vh;
+      overflow-y:auto;box-shadow:var(--shadow-lg);
+      animation:fadeInUp 0.25s ease;
     }
 
-    .modal-content h3 {
-      font-size: 16px;
-      margin-bottom: 18px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    .modal-content h3{font-size:16px;margin-bottom:18px;display:flex;align-items:center;gap:8px}
 
-    .form-group {
-      margin-bottom: 14px;
-    }
-    .form-group label {
-      display: block;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text-secondary);
-      margin-bottom: 4px;
-    }
-    .form-group input,
-    .form-group textarea,
-    .form-group select {
-      width: 100%;
-      padding: 8px 10px;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      background: var(--bg-primary);
-      color: var(--text-primary);
-      font-size: 13px;
-    }
-    .form-group textarea { resize: vertical; min-height: 60px; }
-    .form-group .file-upload {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-    }
-    .form-group .file-upload input[type="text"] { flex: 1; }
-    .form-group .file-upload .upload-btn {
-      background: var(--bg-primary);
-      border: 1px solid var(--border);
-      padding: 7px 12px;
-      border-radius: var(--radius-sm);
-      font-size: 12px;
-      color: var(--text-secondary);
-      white-space: nowrap;
-    }
-    .form-group .file-upload .upload-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .form-group{margin-bottom:14px}
+    .form-group label{display:block;font-size:12px;font-weight:600;color:var(--text-secondary);margin-bottom:4px}
+    .form-group input,.form-group textarea,.form-group select{width:100%;padding:8px 10px;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--bg-primary);color:var(--text-primary);font-size:13px}
+    .form-group textarea{resize:vertical;min-height:60px}
+    .form-group .file-upload{display:flex;gap:8px;align-items:center}
+    .form-group .file-upload input[type="text"]{flex:1}
+    .form-group .file-upload .upload-btn{background:var(--bg-primary);border:1px solid var(--border);padding:7px 12px;border-radius:var(--radius-sm);font-size:12px;color:var(--text-secondary);white-space:nowrap}
+    .form-group .file-upload .upload-btn:hover{border-color:var(--accent);color:var(--accent)}
+    .form-group .field-hint{font-size:10px;color:var(--text-muted);margin-top:3px}
+    .form-group .inline-row{display:flex;gap:8px}
+    .form-group .inline-row>*{flex:1}
 
-    .modal-actions {
-      display: flex;
-      justify-content: flex-end;
-      gap: 8px;
-      margin-top: 18px;
-      padding-top: 14px;
-      border-top: 1px solid var(--border-light);
-    }
-    .modal-actions button {
-      padding: 8px 18px;
-      border-radius: var(--radius-sm);
-      font-size: 13px;
-      font-weight: 600;
-    }
-    .modal-actions .btn-cancel {
-      background: var(--bg-primary);
-      border: 1px solid var(--border);
-      color: var(--text-secondary);
-    }
-    .modal-actions .btn-cancel:hover { border-color: var(--text-muted); }
-    .modal-actions .btn-save {
-      background: var(--accent);
-      border: none;
-      color: white;
-    }
-    .modal-actions .btn-save:hover { background: var(--accent-hover); }
+    .form-group.hidden{display:none}
+
+    .modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px;padding-top:14px;border-top:1px solid var(--border-light)}
+    .modal-actions button{padding:8px 18px;border-radius:var(--radius-sm);font-size:13px;font-weight:600}
+    .modal-actions .btn-cancel{background:var(--bg-primary);border:1px solid var(--border);color:var(--text-secondary)}
+    .modal-actions .btn-cancel:hover{border-color:var(--text-muted)}
+    .modal-actions .btn-save{background:var(--accent);border:none;color:white}
+    .modal-actions .btn-save:hover{background:var(--accent-hover)}
+
+    /* ========== 使用记录弹窗 ========== */
+    .usage-log-list{max-height:260px;overflow-y:auto;margin-top:12px}
+    .usage-log-item{display:flex;align-items:center;justify-content:space-between;padding:8px 10px;border-bottom:1px solid var(--border-light);font-size:12px;gap:10px}
+    .usage-log-item .log-date{color:var(--text-muted);font-family:var(--font-mono);white-space:nowrap}
+    .usage-log-item .log-amount{font-weight:700;font-family:var(--font-mono);color:var(--danger)}
+    .usage-log-item .log-note{color:var(--text-secondary);flex:1;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .usage-log-item .log-delete{background:none;border:none;color:var(--text-muted);font-size:14px;cursor:pointer;padding:0 4px}
+    .usage-log-item .log-delete:hover{color:var(--danger)}
+
+    .usage-summary{margin:12px 0;padding:10px;background:var(--bg-primary);border-radius:var(--radius-sm);font-size:12px;display:flex;justify-content:space-around}
+    .usage-summary .summary-item{text-align:center}
+    .usage-summary .summary-val{font-weight:700;font-family:var(--font-mono);font-size:15px}
+    .usage-summary .summary-label{font-size:10px;color:var(--text-muted)}
 
     /* ========== 空状态 ========== */
-    .empty-state {
-      text-align: center;
-      padding: 60px 20px;
-      color: var(--text-muted);
-      grid-column: 1 / -1;
-    }
-    .empty-state .icon { font-size: 40px; margin-bottom: 12px; opacity: 0.4; }
-    .empty-state h3 { font-size: 16px; color: var(--text-secondary); margin-bottom: 6px; }
-    .empty-state p { font-size: 13px; }
+    .empty-state{text-align:center;padding:60px 20px;color:var(--text-muted);grid-column:1/-1}
+    .empty-state .icon{font-size:40px;margin-bottom:12px;opacity:0.4}
+    .empty-state h3{font-size:16px;color:var(--text-secondary);margin-bottom:6px}
+    .empty-state p{font-size:13px}
 
-    /* ========== 动画 ========== */
-    @keyframes fadeInUp {
-      from { opacity: 0; transform: translateY(12px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    @keyframes slideDown {
-      from { opacity: 0; transform: translateY(-8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
+    @keyframes fadeInUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes slideDown{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
 
     /* ========== 响应式 ========== */
-    @media (max-width: 1024px) {
-      .stats-bar { grid-template-columns: repeat(3, 1fr); }
-      .list-header, .list-item { grid-template-columns: 28px 60px 1.2fr 0.8fr 1.5fr 70px 80px; }
+    @media (max-width:1024px){
+      .stats-bar{grid-template-columns:repeat(3,1fr)}
+      .list-header,.list-item{grid-template-columns:28px 60px 1.2fr 0.8fr 1.5fr 80px 90px}
     }
-
-    @media (max-width: 768px) {
-      .sidebar { display: none; }
-      .main-content { padding: 14px 16px; }
-      .stats-bar { grid-template-columns: repeat(2, 1fr); }
-      .toolbar { flex-direction: column; align-items: stretch; }
-      .toolbar-left, .toolbar-center, .toolbar-right { width: 100%; }
-      .toolbar-center { max-width: none; }
-      .grid { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
-      .list-header, .list-item {
-        grid-template-columns: 28px 50px 1fr 60px 80px;
-        font-size: 12px;
-      }
-      .list-header .h-cat, .list-item .li-cat,
-      .list-header .h-notes, .list-item .li-notes,
-      .list-header .h-price, .list-item .li-price { display: none; }
+    @media (max-width:768px){
+      .sidebar{display:none}
+      .main-content{padding:14px 16px}
+      .stats-bar{grid-template-columns:repeat(2,1fr)}
+      .toolbar{flex-direction:column;align-items:stretch}
+      .toolbar-left,.toolbar-center,.toolbar-right{width:100%}
+      .toolbar-center{max-width:none}
+      .grid{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
+      .list-header,.list-item{grid-template-columns:28px 50px 1fr 60px 80px;font-size:12px}
+      .list-header .h-cat,.list-item .li-cat,.list-header .h-notes,.list-item .li-notes{display:none}
     }
-
-    @media (max-width: 480px) {
-      .stats-bar { grid-template-columns: 1fr; }
-      .grid { grid-template-columns: 1fr; }
+    @media (max-width:480px){
+      .stats-bar{grid-template-columns:1fr}
+      .grid{grid-template-columns:1fr}
     }
   </style>
 </head>
@@ -1075,15 +514,19 @@
     <div class="sidebar-header">
       <div class="logo">⚡</div>
       <div>
-        <h2>元器件小屋</h2>
+        <h2>小宇工作台</h2>
         <div class="sub">电子工程师的百宝箱</div>
       </div>
     </div>
 
-    <div class="sidebar-section-label">📂 分类导航</div>
+    <div class="mode-tabs">
+      <button class="mode-tab active" id="tabComponents" onclick="switchMode('components')">🔌 元器件</button>
+      <button class="mode-tab" id="tabTools" onclick="switchMode('tools')">🛠️ 工具&耗材</button>
+    </div>
+
+    <div class="sidebar-section-label" id="sidebarCatLabel">📂 分类导航</div>
     <ul class="category-list" id="categoryList"></ul>
 
-    <!-- 图表 -->
     <div class="chart-section">
       <button class="chart-toggle" onclick="toggleChart()">
         <span id="chartToggleIcon">📊</span> 分类分布
@@ -1110,10 +553,8 @@
 <!-- ==================== 主内容 ==================== -->
 <div class="main-content">
 
-  <!-- 统计面板 -->
   <div class="stats-bar" id="statsBar"></div>
 
-  <!-- 批量操作栏 -->
   <div class="batch-bar" id="batchBar">
     <span>已选 <span class="count" id="batchCount">0</span> 项</span>
     <button onclick="batchDelete()">🗑️ 批量删除</button>
@@ -1123,7 +564,6 @@
     <button onclick="exitSelectMode()">退出选择</button>
   </div>
 
-  <!-- 工具栏 -->
   <div class="toolbar">
     <div class="toolbar-left">
       <div class="toolbar-title">
@@ -1134,7 +574,7 @@
     <div class="toolbar-center">
       <div class="search-box">
         <span class="search-icon">🔍</span>
-        <input type="text" id="searchInput" placeholder="搜索型号、参数、分类…" oninput="handleSearch(this.value)">
+        <input type="text" id="searchInput" placeholder="搜索型号、参数…" oninput="handleSearch(this.value)">
       </div>
     </div>
 
@@ -1145,7 +585,6 @@
         <option value="qty-asc">数量 ↑</option>
         <option value="qty-desc">数量 ↓</option>
         <option value="cat">分类</option>
-        <option value="value-desc">总价 ↓</option>
         <option value="pinned">⭐ 收藏优先</option>
       </select>
 
@@ -1161,41 +600,58 @@
     </div>
   </div>
 
-  <!-- 撤销 Toast -->
   <div class="undo-toast" id="undoToast">
     <span id="undoMessage">已操作</span>
     <button onclick="undoLast()">↩ 撤销</button>
     <span style="font-size:11px;color:var(--text-muted);cursor:pointer" onclick="dismissUndo()">✕</span>
   </div>
 
-  <!-- 容器 -->
   <div id="inventoryContainer"></div>
 </div>
 
-<!-- ==================== 弹窗 ==================== -->
+<!-- ==================== 新增/编辑弹窗 ==================== -->
 <div class="modal" id="addModal">
   <div class="modal-content">
-    <h3 id="modalTitle">➕ 录入新元器件</h3>
+    <h3 id="modalTitle">➕ 录入新项目</h3>
 
     <div class="form-group">
-      <label>型号 / 名称 *</label>
-      <input type="text" id="itemName" placeholder="如：TPS54560B">
+      <label>名称 / 型号 *</label>
+      <input type="text" id="itemName" placeholder="如：TPS54560B 或 数字万用表">
     </div>
 
     <div class="form-group">
-      <label>器件分类</label>
-      <input type="text" id="itemCategory" placeholder="如：电源IC、电容、阻容" list="categoryHints">
+      <label>分类</label>
+      <input type="text" id="itemCategory" placeholder="如：电源IC、测量仪表" list="categoryHints">
       <datalist id="categoryHints"></datalist>
     </div>
 
-    <div class="form-group">
-      <label>当前库存数量</label>
-      <input type="number" id="itemQty" value="1" min="0">
+    <div class="form-group" id="formItemType" style="display:none">
+      <label>项目类型</label>
+      <select id="itemTypeSelect" onchange="toggleConsumableFields()">
+        <option value="tool">🔧 工具（按数量统计）</option>
+        <option value="consumable">📦 耗材（追踪用量）</option>
+      </select>
     </div>
 
     <div class="form-group">
-      <label>单价 (¥)</label>
-      <input type="number" id="itemPrice" value="0" min="0" step="0.01" placeholder="选填，用于统计总价值">
+      <label id="qtyLabel">当前库存数量</label>
+      <input type="number" id="itemQty" value="1" min="0">
+    </div>
+
+    <div class="form-group hidden" id="formTotalAmount">
+      <label>总容量</label>
+      <div class="inline-row">
+        <input type="number" id="itemTotalAmount" value="100" min="0" step="0.1" placeholder="总量">
+        <select id="itemUnit">
+          <option value="g">克 (g)</option>
+          <option value="ml">毫升 (ml)</option>
+          <option value="m">米 (m)</option>
+          <option value="卷">卷</option>
+          <option value="瓶">瓶</option>
+          <option value="支">支</option>
+        </select>
+      </div>
+      <div class="field-hint">剩余数量 = 当前库存，总容量用于计算进度</div>
     </div>
 
     <div class="form-group">
@@ -1208,7 +664,7 @@
     </div>
 
     <div class="form-group">
-      <label>技术参数 / 备注</label>
+      <label>备注</label>
       <textarea id="itemNotes" rows="4" placeholder="分行写更工整，例如：&#10;输入电压：4.5V~60V&#10;输出电流：5A"></textarea>
     </div>
 
@@ -1219,15 +675,58 @@
   </div>
 </div>
 
+<!-- ==================== 耗材使用记录弹窗 ==================== -->
+<div class="modal" id="usageModal">
+  <div class="modal-content">
+    <h3 id="usageTitle">📊 耗材用量记录</h3>
+
+    <div class="usage-summary" id="usageSummary"></div>
+
+    <div class="form-group">
+      <label>本次使用量</label>
+      <div class="inline-row">
+        <input type="number" id="usageAmount" value="0" min="0.1" step="0.1" placeholder="用量">
+        <span style="display:flex;align-items:center;font-size:13px;color:var(--text-secondary);white-space:nowrap" id="usageUnitLabel"></span>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>备注（可选）</label>
+      <input type="text" id="usageNote" placeholder="如：焊接电源板">
+    </div>
+
+    <div class="modal-actions" style="border-top:none;margin-top:8px;padding-top:0">
+      <button class="btn-save" onclick="recordUsage()">📝 记录使用</button>
+    </div>
+
+    <div class="usage-log-list" id="usageLogList"></div>
+
+    <div class="modal-actions" style="margin-top:8px">
+      <button class="btn-cancel" onclick="closeUsageModal()">关闭</button>
+    </div>
+  </div>
+</div>
+
 <!-- ==================== JS ==================== -->
 <script>
   // ======================== 初始数据 ========================
-  const defaultData = [
-    { id: 1, name: "TPS54560B", category: "电源IC", quantity: 15, image: "", price: 3.5, notes: "输入电压：4.5V~60V\n输出电流：5A\n封装：HSOP-8 降压芯片" },
-    { id: 2, name: "FXL1040-150-M", category: "功率电感", quantity: 3, image: "", price: 1.2, notes: "感值：15uH\n用途：Buck电路储能\n状态：低库存" },
-    { id: 3, name: "CGA0603X7R104K", category: "阻容", quantity: 500, image: "", price: 0.05, notes: "容值：100nF (0.1uF)\n精度：±10%\n耐压：50V\n封装：0603" },
-    { id: 4, name: "STM32F103C8T6", category: "MCU", quantity: 8, image: "", price: 8.5, notes: "ARM Cortex-M3\n72MHz\n64KB Flash\nLQFP-48" },
-    { id: 5, name: "LM358P", category: "运放", quantity: 22, image: "", price: 0.6, notes: "双路通用运放\nDIP-8\n单电源 3V~32V" },
+  const defaultComponents = [
+    { id: 1, name: "TPS54560B", category: "电源IC", quantity: 15, image: "", itemType: "component", notes: "输入电压：4.5V~60V\n输出电流：5A\n封装：HSOP-8 降压芯片" },
+    { id: 2, name: "FXL1040-150-M", category: "功率电感", quantity: 3, image: "", itemType: "component", notes: "感值：15uH\n用途：Buck电路储能\n状态：低库存" },
+    { id: 3, name: "CGA0603X7R104K", category: "阻容", quantity: 500, image: "", itemType: "component", notes: "容值：100nF (0.1uF)\n精度：±10%\n耐压：50V\n封装：0603" },
+    { id: 4, name: "STM32F103C8T6", category: "MCU", quantity: 8, image: "", itemType: "component", notes: "ARM Cortex-M3\n72MHz\n64KB Flash\nLQFP-48" },
+    { id: 5, name: "LM358P", category: "运放", quantity: 22, image: "", itemType: "component", notes: "双路通用运放\nDIP-8\n单电源 3V~32V" },
+  ];
+
+  const defaultTools = [
+    { id: 101, name: "数字万用表", category: "测量仪表", quantity: 2, image: "", itemType: "tool", notes: "优利德 UT61E\n精度：0.1%" },
+    { id: 102, name: "焊锡膏", category: "耗材", quantity: 80, image: "", itemType: "consumable", totalAmount: 100, unit: "g", usageLog: [], notes: "有铅焊锡膏\n熔点：183°C" },
+    { id: 103, name: "助焊剂", category: "耗材", quantity: 45, image: "", itemType: "consumable", totalAmount: 50, unit: "ml", usageLog: [], notes: "免清洗助焊剂" },
+    { id: 104, name: "热风枪焊台", category: "焊接工具", quantity: 1, image: "", itemType: "tool", notes: "858D 数显热风枪\n温度范围：100-500°C" },
+    { id: 105, name: "焊锡丝", category: "耗材", quantity: 200, image: "", itemType: "consumable", totalAmount: 500, unit: "g", usageLog: [], notes: "0.8mm 松香芯焊锡丝\n含锡量：63%" },
+    { id: 106, name: "精密斜口钳", category: "钳工工具", quantity: 3, image: "", itemType: "tool", notes: "电子精密斜口钳\n剪切直径 ≤1.6mm" },
+    { id: 107, name: "防静电镊子", category: "钳工工具", quantity: 5, image: "", itemType: "tool", notes: "ESD防静电涂层\n弯尖头/直头各2把" },
+    { id: 108, name: "示波器探头", category: "测量仪表", quantity: 4, image: "", itemType: "tool", notes: "100MHz 无源探头\n1x/10x 可切换" },
   ];
 
   // ======================== 状态 ========================
@@ -1245,60 +744,66 @@
   let editingId = null;
   let showLowStockOnly = false;
   let chartVisible = true;
+  let currentMode = 'components';
+  let usageItemId = null;
 
-  // Donut chart colors
-  const COLORS = ['#d97706','#059669','#3b82f6','#8b5cf6','#ec4899','#14b8a6','#f97316','#ef4444','#6366f1','#84cc16'];
+  const COMPONENT_COLORS = ['#d97706','#059669','#3b82f6','#8b5cf6','#ec4899','#14b8a6','#f97316','#ef4444','#6366f1','#84cc16'];
+  const TOOL_COLORS = ['#3b82f6','#8b5cf6','#059669','#f97316','#ec4899','#14b8a6','#d97706','#ef4444','#6366f1','#84cc16'];
+  const TOOL_CATEGORIES = ['测量仪表', '焊接工具', '耗材', '钳工工具', '辅助工具', '其他'];
+
+  function currentColors() { return currentMode === 'components' ? COMPONENT_COLORS : TOOL_COLORS; }
 
   // ======================== 初始化 ========================
   function init() {
-    // 加载主题
+    const savedMode = localStorage.getItem('myMode') || 'components';
+    currentMode = savedMode;
+
     const savedTheme = localStorage.getItem('myTheme') || 'light';
     document.documentElement.setAttribute('data-theme', savedTheme);
 
-    // 加载视图
     currentView = localStorage.getItem('myViewMode') || 'grid';
 
-    // 加载数据
     const raw = localStorage.getItem('myInventory');
     if (raw) {
       try {
         inventory = JSON.parse(raw);
-        // 向后兼容：旧数据没有 price 字段
-        inventory.forEach(i => { if (i.price === undefined) i.price = 0; });
-      } catch(e) { inventory = JSON.parse(JSON.stringify(defaultData)); }
+        inventory.forEach(i => {
+          if (i.itemType === undefined) i.itemType = 'component';
+          if (!i.usageLog && i.itemType === 'consumable') i.usageLog = [];
+          if (i.totalAmount === undefined && i.itemType === 'consumable') { i.totalAmount = i.quantity; i.unit = i.unit || 'g'; }
+        });
+      } catch(e) { inventory = JSON.parse(JSON.stringify(defaultComponents.concat(defaultTools))); }
     } else {
-      inventory = JSON.parse(JSON.stringify(defaultData));
+      inventory = JSON.parse(JSON.stringify(defaultComponents.concat(defaultTools)));
     }
 
-    // 加载收藏
     const pinnedRaw = localStorage.getItem('myPinnedIds');
     if (pinnedRaw) {
       try { pinnedIds = new Set(JSON.parse(pinnedRaw)); } catch(e) { pinnedIds = new Set(); }
     }
-
-    // 自动计算 nextId
-    const maxId = inventory.reduce((m, i) => Math.max(m, i.id || 0), 0);
-    if (typeof nextId === 'undefined') window.nextId = maxId + 1;
 
     render();
   }
 
   // ======================== 持久化 ========================
   function saveInventory() {
-    localStorage.setItem('myInventory', JSON.stringify(inventory));
-    localStorage.setItem('myPinnedIds', JSON.stringify([...pinnedIds]));
+    try {
+      localStorage.setItem('myInventory', JSON.stringify(inventory));
+      localStorage.setItem('myPinnedIds', JSON.stringify([...pinnedIds]));
+      localStorage.setItem('myMode', currentMode);
+    } catch(e) {
+      console.warn('保存数据失败，可能是存储空间已满', e);
+    }
   }
 
   // ======================== 历史/撤销 ========================
   function pushHistory(action) {
-    const entry = {
+    history = history.slice(0, historyIndex + 1);
+    history.push({
       action,
       inventory: JSON.parse(JSON.stringify(inventory)),
       pinnedIds: new Set(pinnedIds),
-    };
-    // 移除当前位置之后的历史
-    history = history.slice(0, historyIndex + 1);
-    history.push(entry);
+    });
     if (history.length > 30) history.shift();
     historyIndex = history.length - 1;
   }
@@ -1338,38 +843,47 @@
     toastTimer = setTimeout(() => toast.classList.remove('visible'), 2000);
   }
 
+  // ======================== 模式切换 ========================
+  function switchMode(mode) {
+    currentMode = mode;
+    currentFilter = '全部';
+    currentSearch = '';
+    document.getElementById('searchInput').value = '';
+    document.getElementById('sortSelect').value = 'name-asc';
+    sortBy = 'name-asc';
+    showLowStockOnly = false;
+    render();
+  }
+
   // ======================== 渲染 ========================
   function render() {
-    // 1. 视图按钮状态
+    document.getElementById('tabComponents').className = currentMode === 'components' ? 'mode-tab active' : 'mode-tab';
+    document.getElementById('tabTools').className = currentMode === 'tools' ? 'mode-tab active' : 'mode-tab';
+
     document.getElementById('btnGrid').className = currentView === 'grid' ? 'active' : '';
     document.getElementById('btnList').className = currentView === 'list' ? 'active' : '';
 
-    // 2. 低库存按钮状态
     document.getElementById('lowStockBtn').classList.toggle('active', showLowStockOnly);
-
-    // 3. 选择模式
     document.body.classList.toggle('select-mode', selectMode);
     document.getElementById('selectModeBtn').classList.toggle('active', selectMode);
     document.getElementById('batchBar').classList.toggle('visible', selectMode && selectedIds.size > 0);
     document.getElementById('batchCount').textContent = selectedIds.size;
 
-    // 4. 分类列表
-    renderCategories();
+    const modeData = inventory.filter(i => {
+      if (currentMode === 'components') return (i.itemType || 'component') === 'component';
+      return i.itemType === 'tool' || i.itemType === 'consumable';
+    });
 
-    // 5. 过滤 + 排序数据
-    let data = [...inventory];
+    renderCategories(modeData);
 
-    // 过滤分类
-    if (currentFilter !== '全部') {
-      data = data.filter(i => i.category === currentFilter);
-    }
-
-    // 低库存过滤
+    let data = [...modeData];
+    if (currentFilter !== '全部') data = data.filter(i => i.category === currentFilter);
     if (showLowStockOnly) {
-      data = data.filter(i => i.quantity <= 5);
+      data = data.filter(i => {
+        if (i.itemType === 'consumable' && i.totalAmount) return (i.quantity / i.totalAmount) <= 0.3;
+        return i.quantity <= 3;
+      });
     }
-
-    // 搜索过滤
     const q = currentSearch.toLowerCase().trim();
     if (q) {
       data = data.filter(i =>
@@ -1379,84 +893,92 @@
       );
     }
 
-    // 排序
     data = sortData(data, sortBy);
 
-    // 标题
-    const title = currentFilter === '全部' ? '全部元器件' : currentFilter;
+    const title = currentFilter === '全部' ? (currentMode === 'components' ? '全部元器件' : '全部工具&耗材') : currentFilter;
+    const modeLabel = currentMode === 'components'
+      ? '<span class="mode-badge comp">元器件模式</span>'
+      : '<span class="mode-badge tool">工具模式</span>';
     document.getElementById('currentCategoryTitle').innerHTML =
-      `${title} <span class="count-badge">${data.length}</span>`;
+      `${title} <span class="count-badge">${data.length}</span> ${modeLabel}`;
 
-    // 6. 统计
-    renderStats();
+    renderStats(modeData);
+    renderChart(modeData);
+    renderItems(data);
 
-    // 7. 图表
-    renderChart();
-
-    // 8. 数据提示
     document.getElementById('categoryHints').innerHTML =
       [...new Set(inventory.map(i => i.category))].map(c => `<option value="${c}">`).join('');
 
-    // 9. 列表/网格
-    renderItems(data);
+    document.getElementById('sidebarCatLabel').textContent =
+      currentMode === 'components' ? '📂 分类导航' : '📂 工具分类';
 
-    // 持久化
     saveInventory();
   }
 
   // ======================== 分类列表 ========================
-  function renderCategories() {
-    const cats = [...new Set(inventory.map(i => i.category))];
+  function renderCategories(modeData) {
+    let cats;
+    if (currentMode === 'components') {
+      cats = [...new Set(modeData.map(i => i.category))];
+    } else {
+      cats = [...new Set(TOOL_CATEGORIES)];
+      const dataCats = modeData.map(i => i.category);
+      dataCats.forEach(c => { if (!cats.includes(c)) cats.push(c); });
+    }
     const counts = {};
-    inventory.forEach(i => { counts[i.category] = (counts[i.category] || 0) + 1; });
+    modeData.forEach(i => { counts[i.category] = (counts[i.category] || 0) + 1; });
 
     const list = document.getElementById('categoryList');
+    const totalCount = currentFilter === '全部' ? modeData.length : (counts[currentFilter] || 0);
     let html = `<li class="${currentFilter === '全部' ? 'active' : ''}" onclick="filterCategory('全部')">
-      <span class="dot" style="background:var(--text-muted)"></span> 全部 (${inventory.length})
+      <span class="dot" style="background:var(--text-muted)"></span> 全部 (${totalCount || modeData.length})
     </li>`;
+
+    const colors = currentColors();
     cats.forEach((cat, i) => {
-      const color = COLORS[i % COLORS.length];
+      const color = colors[i % colors.length];
+      const count = counts[cat] || 0;
+      if (count === 0 && currentMode === 'tools') return;
       html += `<li class="${currentFilter === cat ? 'active' : ''}" onclick="filterCategory('${cat.replace(/'/g, "\\'")}')">
-        <span class="dot" style="background:${color}"></span> ${cat} (${counts[cat] || 0})
+        <span class="dot" style="background:${color}"></span> ${cat} (${count})
       </li>`;
     });
     list.innerHTML = html;
   }
 
   // ======================== 统计面板 ========================
-  function renderStats() {
-    const totalTypes = inventory.length;
-    const totalPcs = inventory.reduce((s, i) => s + i.quantity, 0);
-    const lowCount = inventory.filter(i => i.quantity <= 5).length;
-    const totalValue = inventory.reduce((s, i) => s + (i.price || 0) * i.quantity, 0);
+  function renderStats(modeData) {
+    const totalItems = modeData.length;
+    const totalPcs = modeData.reduce((s, i) => s + i.quantity, 0);
+    const toolCount = modeData.filter(i => i.itemType === 'tool').length;
+    const consumableCount = modeData.filter(i => i.itemType === 'consumable').length;
+    const lowCount = modeData.filter(i => {
+      if (i.itemType === 'consumable' && i.totalAmount) return (i.quantity / i.totalAmount) <= 0.3;
+      return i.quantity <= 3;
+    }).length;
     const pinnedCount = pinnedIds.size;
 
-    document.getElementById('statsBar').innerHTML = `
-      <div class="stat-card">
-        <div class="stat-label">📦 品类总数</div>
-        <div class="stat-value">${totalTypes}</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">🔋 库存总件数</div>
-        <div class="stat-value">${totalPcs.toLocaleString()} pcs</div>
-      </div>
-      <div class="stat-card ${lowCount > 0 ? 'warn' : ''}">
-        <div class="stat-label">⚠️ 低库存预警</div>
-        <div class="stat-value ${lowCount > 0 ? 'danger' : ''}">${lowCount} 项</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">💰 库存总价值</div>
-        <div class="stat-value accent">¥${totalValue.toFixed(2)}</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">⭐ 已收藏</div>
-        <div class="stat-value green">${pinnedCount}</div>
-      </div>
-    `;
+    let html = '';
+    if (currentMode === 'components') {
+      html = `
+        <div class="stat-card"><div class="stat-label">📦 品类总数</div><div class="stat-value">${totalItems}</div></div>
+        <div class="stat-card"><div class="stat-label">🔋 库存总件数</div><div class="stat-value">${totalPcs.toLocaleString()} pcs</div></div>
+        <div class="stat-card ${lowCount > 0 ? 'warn' : ''}"><div class="stat-label">⚠️ 低库存预警</div><div class="stat-value ${lowCount > 0 ? 'danger' : ''}">${lowCount} 项</div></div>
+        <div class="stat-card"><div class="stat-label">⭐ 已收藏</div><div class="stat-value green">${pinnedCount}</div></div>
+      `;
+    } else {
+      html = `
+        <div class="stat-card"><div class="stat-label">🔧 工具数量</div><div class="stat-value blue">${toolCount}</div></div>
+        <div class="stat-card"><div class="stat-label">📦 耗材种类</div><div class="stat-value green">${consumableCount}</div></div>
+        <div class="stat-card ${lowCount > 0 ? 'warn' : ''}"><div class="stat-label">⚠️ 低库存/快用完</div><div class="stat-value ${lowCount > 0 ? 'danger' : ''}">${lowCount} 项</div></div>
+        <div class="stat-card"><div class="stat-label">⭐ 已收藏</div><div class="stat-value blue">${pinnedCount}</div></div>
+      `;
+    }
+    document.getElementById('statsBar').innerHTML = html;
   }
 
   // ======================== SVG 环图 ========================
-  function renderChart() {
+  function renderChart(modeData) {
     const container = document.getElementById('chartContainer');
     container.classList.toggle('hidden', !chartVisible);
     document.getElementById('chartArrow').textContent = chartVisible ? '▾' : '▸';
@@ -1464,10 +986,10 @@
     const svg = document.getElementById('donutChart');
     const legend = document.getElementById('chartLegend');
 
-    const cats = [...new Set(inventory.map(i => i.category))];
+    const cats = [...new Set(modeData.map(i => i.category))];
     const counts = {};
-    inventory.forEach(i => { counts[i.category] = (counts[i.category] || 0) + 1; });
-    const total = inventory.length;
+    modeData.forEach(i => { counts[i.category] = (counts[i.category] || 0) + 1; });
+    const total = modeData.length;
 
     if (total === 0 || cats.length === 0) {
       svg.innerHTML = '';
@@ -1477,6 +999,7 @@
 
     const R = 40;
     const circ = 2 * Math.PI * R;
+    const colors = currentColors();
 
     let segHtml = '';
     let legendHtml = '';
@@ -1484,37 +1007,27 @@
 
     cats.forEach((cat, i) => {
       const count = counts[cat] || 0;
+      if (count === 0) return;
       const pct = count / total;
-      const color = COLORS[i % COLORS.length];
+      const color = colors[i % colors.length];
       const offset = cumulative * circ;
       const len = pct * circ;
-
-      segHtml += `<circle cx="50" cy="50" r="${R}" fill="none" stroke="${color}" stroke-width="14"
-        stroke-dasharray="${len} ${circ - len}"
-        stroke-dashoffset="${-offset}"
-        transform="rotate(-90 50 50)"
-        stroke-linecap="round"
-        style="transition:stroke-dasharray 0.5s ease" />`;
-
-      legendHtml += `<div class="legend-item">
-        <span class="swatch" style="background:${color}"></span>
-        <span>${cat}</span>
-        <span class="count">${count}</span>
-      </div>`;
+      segHtml += `<circle cx="50" cy="50" r="${R}" fill="none" stroke="${color}" stroke-width="14" stroke-dasharray="${len} ${circ - len}" stroke-dashoffset="${-offset}" transform="rotate(-90 50 50)" stroke-linecap="round" style="transition:stroke-dasharray 0.5s ease" />`;
+      legendHtml += `<div class="legend-item"><span class="swatch" style="background:${color}"></span><span>${cat}</span><span class="count">${count}</span></div>`;
       cumulative += pct;
     });
 
-    svg.innerHTML = segHtml + `<circle cx="50" cy="50" r="28" fill="var(--card-bg)" />`
+    svg.innerHTML = segHtml
+      + `<circle cx="50" cy="50" r="28" fill="var(--card-bg)" />`
       + `<text x="50" y="48" text-anchor="middle" font-size="18" font-weight="700" fill="var(--text-primary)" font-family="var(--font-mono)">${total}</text>`
-      + `<text x="50" y="62" text-anchor="middle" font-size="7" fill="var(--text-muted)">品类</text>`;
-
+      + `<text x="50" y="62" text-anchor="middle" font-size="7" fill="var(--text-muted)">${currentMode === 'components' ? '品类' : '条目'}</text>`;
     legend.innerHTML = legendHtml;
   }
 
-  function toggleChart() {
-    chartVisible = !chartVisible;
-    renderChart();
-  }
+  function toggleChart() { chartVisible = !chartVisible; renderChart(inventory.filter(i => {
+    if (currentMode === 'components') return (i.itemType || 'component') === 'component';
+    return i.itemType === 'tool' || i.itemType === 'consumable';
+  })); }
 
   // ======================== 排序 ========================
   function sortData(data, sortKey) {
@@ -1525,21 +1038,12 @@
       case 'qty-asc': sorted.sort((a, b) => a.quantity - b.quantity); break;
       case 'qty-desc': sorted.sort((a, b) => b.quantity - a.quantity); break;
       case 'cat': sorted.sort((a, b) => a.category.localeCompare(b.category)); break;
-      case 'value-desc': sorted.sort((a, b) => (b.price || 0) * b.quantity - (a.price || 0) * a.quantity); break;
-      case 'pinned': sorted.sort((a, b) => {
-        const pa = pinnedIds.has(a.id) ? 0 : 1;
-        const pb = pinnedIds.has(b.id) ? 0 : 1;
-        return pa - pb;
-      }); break;
-      default: break;
+      case 'pinned': sorted.sort((a, b) => { const pa = pinnedIds.has(a.id) ? 0 : 1; const pb = pinnedIds.has(b.id) ? 0 : 1; return pa - pb; }); break;
     }
     return sorted;
   }
 
-  function changeSort(val) {
-    sortBy = val;
-    render();
-  }
+  function changeSort(val) { sortBy = val; render(); }
 
   // ======================== 渲染条目 ========================
   function renderItems(data) {
@@ -1548,84 +1052,158 @@
     container.className = currentView === 'grid' ? 'grid' : 'list-view';
 
     if (data.length === 0) {
-      container.innerHTML = `<div class="empty-state">
-        <div class="icon">🔧</div>
-        <h3>${currentSearch ? '未搜到匹配器件' : (showLowStockOnly ? '暂无低库存器件' : '仓库还是空的')}</h3>
-        <p>${currentSearch ? '试试其他关键词？' : '点击右上角「新增」开始录入吧'}</p>
-      </div>`;
+      const icon = currentSearch ? '🔍' : (currentMode === 'components' ? '🔧' : '🛠️');
+      const title = currentSearch ? '未搜到匹配项目' : (showLowStockOnly ? (currentMode === 'components' ? '暂无低库存器件' : '暂无需补充的耗材/工具') : '仓库还是空的');
+      const hint = currentSearch ? '试试其他关键词？' : '点击右上角「新增」开始录入吧';
+      container.innerHTML = `<div class="empty-state"><div class="icon">${icon}</div><h3>${title}</h3><p>${hint}</p></div>`;
       return;
     }
 
     if (currentView === 'grid') {
-      data.forEach((item, idx) => {
-        container.innerHTML += buildGridCard(item, idx);
-      });
+      data.forEach(item => { container.innerHTML += buildGridCard(item); });
     } else {
-      // List header
       container.innerHTML += `<div class="list-header">
         <div class="select-check" style="display:${selectMode ? 'block' : 'none'}"></div>
         <div>图片</div>
-        <div>型号</div>
+        <div>${currentMode === 'components' ? '型号' : '名称'}</div>
         <div>分类</div>
-        <div class="h-notes">参数/备注</div>
+        <div class="h-notes">${currentMode === 'tools' ? '用量/进度' : '参数/备注'}</div>
         <div>库存</div>
         <div class="h-actions" style="text-align:right">操作</div>
       </div>`;
-      data.forEach((item, idx) => {
-        container.innerHTML += buildListItem(item, idx);
-      });
+      data.forEach(item => { container.innerHTML += buildListItem(item); });
     }
 
-    // 给延迟卡片加上 staggered delay
     container.querySelectorAll('.card, .list-item').forEach((el, i) => {
       el.style.animationDelay = `${i * 0.04}s`;
     });
   }
 
   // ======================== 构建网格卡片 ========================
-  function buildGridCard(item, idx) {
-    const isLow = item.quantity <= 5;
+  function buildGridCard(item) {
     const isPinned = pinnedIds.has(item.id);
     const isSelected = selectedIds.has(item.id);
+    const isConsumable = item.itemType === 'consumable';
+
+    const isLow = isConsumable && item.totalAmount
+      ? (item.quantity / item.totalAmount) <= 0.3
+      : item.quantity <= (currentMode === 'components' ? 5 : 3);
+
     const imgContent = item.image
-      ? `<img src="${item.image}" alt="${item.name}" onerror="this.onerror=null; this.parentElement.innerHTML='<span class=\\'no-img\\'>🔌</span>'">`
-      : `<span class="no-img">🔌</span>`;
-    const valueStr = item.price ? `¥${(item.price * item.quantity).toFixed(1)}` : '';
+      ? `<img src="${item.image}" alt="${item.name}" onerror="this.onerror=null;this.parentElement.innerHTML='<span class=\\'no-img\\'>${currentMode === 'components' ? '🔌' : '🔧'}</span>'">`
+      : `<span class="no-img">${currentMode === 'components' ? '🔌' : '🔧'}</span>`;
+
+    let typeBadge = '';
+    if (currentMode === 'tools') {
+      if (isConsumable) typeBadge = '<span class="card-type-badge consumable">耗材</span>';
+      else typeBadge = '<span class="card-type-badge tool">工具</span>';
+    }
+
+    let middleSection = '';
+    let qtySection = '';
+
+    if (isConsumable) {
+      const total = item.totalAmount || item.quantity;
+      const remaining = item.quantity;
+      const pct = total > 0 ? Math.round((remaining / total) * 100) : 0;
+      const barColor = pct > 50 ? 'var(--accent-green)' : (pct > 20 ? 'var(--warn)' : 'var(--danger)');
+      const unit = item.unit || 'g';
+      middleSection = `
+        <div class="card-notes">${item.notes || '—'}</div>
+        <div class="consumable-progress">
+          <div class="progress-header">
+            <span class="progress-label">剩余用量</span>
+            <span class="progress-pct" style="color:${barColor}">${pct}%</span>
+          </div>
+          <div class="progress-bar-bg">
+            <div class="progress-bar-fill" style="width:${pct}%;background:${barColor}"></div>
+          </div>
+          <div class="progress-detail">剩余 ${remaining}${unit} / 总 ${total}${unit}</div>
+        </div>`;
+      qtySection = `<div class="card-qty ${isLow ? 'low' : ''}">
+        <button onclick="updateQty(${item.id}, -1)">−</button>
+        <input type="number" value="${item.quantity}" onchange="setQty(${item.id}, this.value)">
+        <button onclick="updateQty(${item.id}, 1)">+</button>
+        <button class="usage-btn" onclick="openUsageModal(${item.id})" title="记录使用" style="width:auto;padding:0 8px;font-size:11px;background:var(--accent-blue-bg);color:var(--accent-blue);border:1px solid var(--accent-blue);border-radius:4px;font-weight:600">📝 记录</button>
+      </div>`;
+    } else {
+      middleSection = `<div class="card-notes">${item.notes || '—'}</div>`;
+      qtySection = `<div class="card-qty ${isLow ? 'low' : ''}">
+        <button onclick="updateQty(${item.id}, -1)">−</button>
+        <input type="number" value="${item.quantity}" onchange="setQty(${item.id}, this.value)">
+        <button onclick="updateQty(${item.id}, 1)">+</button>
+      </div>`;
+    }
+
+    const footerBtns = isConsumable
+      ? `<button onclick="openModal(${item.id})">✏️ 编辑</button>
+         <button onclick="openUsageModal(${item.id})" class="usage-btn">📊 用量</button>
+         <button onclick="duplicateItem(${item.id})">📋 复制</button>
+         <button class="danger" onclick="deleteItem(${item.id})">🗑️ 删除</button>`
+      : `<button onclick="openModal(${item.id})">✏️ 编辑</button>
+         <button onclick="duplicateItem(${item.id})">📋 复制</button>
+         <button class="danger" onclick="deleteItem(${item.id})">🗑️ 删除</button>`;
 
     return `<div class="card ${isSelected ? 'selected' : ''}">
       ${selectMode ? `<div class="select-overlay"><input type="checkbox" ${isSelected ? 'checked' : ''} onchange="toggleSelect(${item.id})"></div>` : ''}
       <button class="pin-btn ${isPinned ? 'pinned' : ''}" onclick="togglePin(${item.id})" title="收藏">${isPinned ? '★' : '☆'}</button>
       <div class="img-area">${imgContent}</div>
-      ${valueStr ? `<div class="price-tag">¥${(item.price * item.quantity).toFixed(2)}</div>` : ''}
       <div class="card-body">
         <div class="card-title-row">
           <span class="card-name">${item.name}</span>
           ${isLow ? '<span class="low-badge">LOW</span>' : ''}
+          ${typeBadge}
         </div>
         <span class="card-cat">${item.category}</span>
-        <div class="card-notes">${item.notes || '—'}</div>
-        <div class="card-qty ${isLow ? 'low' : ''}">
-          <button onclick="updateQty(${item.id}, -1)">−</button>
-          <input type="number" value="${item.quantity}" onchange="setQty(${item.id}, this.value)">
-          <button onclick="updateQty(${item.id}, 1)">+</button>
-        </div>
+        ${middleSection}
+        ${qtySection}
       </div>
-      <div class="card-footer">
-        <button onclick="openModal(${item.id})">✏️ 编辑</button>
-        <button onclick="duplicateItem(${item.id})">📋 复制</button>
-        <button class="danger" onclick="deleteItem(${item.id})">🗑️ 删除</button>
-      </div>
+      <div class="card-footer">${footerBtns}</div>
     </div>`;
   }
 
   // ======================== 构建列表行 ========================
-  function buildListItem(item, idx) {
-    const isLow = item.quantity <= 5;
+  function buildListItem(item) {
     const isPinned = pinnedIds.has(item.id);
     const isSelected = selectedIds.has(item.id);
+    const isConsumable = item.itemType === 'consumable';
+
+    const isLow = isConsumable && item.totalAmount
+      ? (item.quantity / item.totalAmount) <= 0.3
+      : item.quantity <= (currentMode === 'components' ? 5 : 3);
+
     const imgContent = item.image
-      ? `<img src="${item.image}" alt="${item.name}" onerror="this.onerror=null; this.parentElement.innerHTML='<span style=\\'opacity:0.3\\'>🔌</span>'">`
-      : `<span class="no-img">🔌</span>`;
+      ? `<img src="${item.image}" alt="${item.name}" onerror="this.onerror=null;this.parentElement.innerHTML='<span style=\\'opacity:0.3\\'>${currentMode === 'components' ? '🔌' : '🔧'}</span>'">`
+      : `<span class="no-img">${currentMode === 'components' ? '🔌' : '🔧'}</span>`;
+
+    let metaContent = '';
+    if (isConsumable) {
+      const total = item.totalAmount || item.quantity;
+      const pct = total > 0 ? Math.round((item.quantity / total) * 100) : 0;
+      const barColor = pct > 50 ? 'var(--accent-green)' : (pct > 20 ? 'var(--warn)' : 'var(--danger)');
+      const unit = item.unit || 'g';
+      metaContent = `<div class="li-meta">
+        <div class="mini-bar"><div class="mini-bar-fill" style="width:${pct}%;background:${barColor}"></div></div>
+        <span style="font-size:10px;color:var(--text-muted);font-family:var(--font-mono)">${item.quantity}${unit} / ${total}${unit} (${pct}%)</span>
+      </div>`;
+    } else {
+      metaContent = `<div class="li-notes">${item.notes ? item.notes.split('\n')[0] : '—'}</div>`;
+    }
+
+    const typeBadge = currentMode === 'tools'
+      ? (isConsumable ? '<span class="card-type-badge consumable">耗材</span>' : '<span class="card-type-badge tool">工具</span>')
+      : '';
+
+    const actionBtns = isConsumable
+      ? `<button onclick="openModal(${item.id})">✏️</button>
+         <button onclick="openUsageModal(${item.id})" class="usage">📊</button>
+         <button onclick="togglePin(${item.id})">${isPinned ? '★' : '☆'}</button>
+         <button onclick="duplicateItem(${item.id})">📋</button>
+         <button class="danger" onclick="deleteItem(${item.id})">🗑️</button>`
+      : `<button onclick="openModal(${item.id})">✏️</button>
+         <button onclick="togglePin(${item.id})">${isPinned ? '★' : '☆'}</button>
+         <button onclick="duplicateItem(${item.id})">📋</button>
+         <button class="danger" onclick="deleteItem(${item.id})">🗑️</button>`;
 
     return `<div class="list-item ${isSelected ? 'selected' : ''}">
       <div class="select-check"><input type="checkbox" ${isSelected ? 'checked' : ''} ${selectMode ? '' : 'style="display:none"'} onchange="toggleSelect(${item.id})"></div>
@@ -1634,105 +1212,173 @@
         ${isPinned ? '<span class="pin-indicator">★</span>' : ''}
         ${item.name}
         ${isLow ? '<span class="low-badge">LOW</span>' : ''}
+        ${typeBadge}
       </div>
       <div><span class="li-cat">${item.category}</span></div>
-      <div class="li-notes">${item.notes ? item.notes.split('\n')[0] : '—'}</div>
+      ${metaContent}
       <div class="li-qty ${isLow ? 'low' : ''}">
         <button onclick="updateQty(${item.id}, -1)">−</button>
         <input type="number" value="${item.quantity}" onchange="setQty(${item.id}, this.value)">
         <button onclick="updateQty(${item.id}, 1)">+</button>
       </div>
-      <div class="li-actions">
-        <button onclick="openModal(${item.id})">✏️</button>
-        <button onclick="togglePin(${item.id})" title="收藏">${isPinned ? '★' : '☆'}</button>
-        <button onclick="duplicateItem(${item.id})">📋</button>
-        <button class="danger" onclick="deleteItem(${item.id})">🗑️</button>
-      </div>
+      <div class="li-actions">${actionBtns}</div>
     </div>`;
   }
 
   // ======================== 过滤 & 搜索 & 视图 ========================
-  function filterCategory(cat) {
-    currentFilter = cat;
-    render();
-  }
-
-  function handleSearch(val) {
-    currentSearch = val;
-    render();
-  }
-
-  function setView(mode) {
-    currentView = mode;
-    localStorage.setItem('myViewMode', mode);
-    render();
-  }
-
-  function toggleLowStock() {
-    showLowStockOnly = !showLowStockOnly;
-    render();
-  }
+  function filterCategory(cat) { currentFilter = cat; render(); }
+  function handleSearch(val) { currentSearch = val; render(); }
+  function setView(mode) { currentView = mode; localStorage.setItem('myViewMode', mode); render(); }
+  function toggleLowStock() { showLowStockOnly = !showLowStockOnly; render(); }
 
   // ======================== 收藏 ========================
   function togglePin(id) {
-    if (pinnedIds.has(id)) pinnedIds.delete(id);
-    else pinnedIds.add(id);
-    saveInventory();
-    render();
+    if (pinnedIds.has(id)) pinnedIds.delete(id); else pinnedIds.add(id);
+    saveInventory(); render();
   }
 
   // ======================== 选择模式 ========================
-  function toggleSelectMode() {
-    selectMode = !selectMode;
-    if (!selectMode) { selectedIds.clear(); }
-    render();
-  }
-
-  function exitSelectMode() {
-    selectMode = false;
-    selectedIds.clear();
-    render();
-  }
-
-  function toggleSelect(id) {
-    if (selectedIds.has(id)) selectedIds.delete(id);
-    else selectedIds.add(id);
-    render();
-  }
+  function toggleSelectMode() { selectMode = !selectMode; if (!selectMode) selectedIds.clear(); render(); }
+  function exitSelectMode() { selectMode = false; selectedIds.clear(); render(); }
+  function toggleSelect(id) { if (selectedIds.has(id)) selectedIds.delete(id); else selectedIds.add(id); render(); }
 
   function batchDelete() {
     if (!selectedIds.size) return;
-    if (!confirm(`确定删除选中的 ${selectedIds.size} 个器件？`)) return;
+    if (!confirm(`确定删除选中的 ${selectedIds.size} 项？`)) return;
     pushHistory('batch-delete');
     inventory = inventory.filter(i => !selectedIds.has(i.id));
-    selectedIds.clear();
-    render();
-    showUndo('已批量删除');
+    selectedIds.clear(); render(); showUndo('已批量删除');
   }
 
   function batchPin() {
     if (!selectedIds.size) return;
     pushHistory('batch-pin');
     selectedIds.forEach(id => pinnedIds.add(id));
-    saveInventory();
-    render();
-    showToast('已批量标星');
+    saveInventory(); render(); showToast('已批量标星');
   }
 
   function batchUnpin() {
     if (!selectedIds.size) return;
     pushHistory('batch-unpin');
     selectedIds.forEach(id => pinnedIds.delete(id));
-    saveInventory();
+    saveInventory(); render(); showToast('已取消标星');
+  }
+
+  // ======================== 耗材使用记录 ========================
+  function openUsageModal(id) {
+    usageItemId = id;
+    const item = inventory.find(i => i.id === id);
+    if (!item) return;
+
+    document.getElementById('usageTitle').textContent = '📊 ' + item.name + ' - 用量记录';
+    document.getElementById('usageUnitLabel').textContent = item.unit || 'g';
+    document.getElementById('usageAmount').value = 0;
+    document.getElementById('usageNote').value = '';
+    document.getElementById('usageAmount').focus();
+
+    renderUsageSummary(item);
+    renderUsageLog(item);
+    document.getElementById('usageModal').classList.add('visible');
+  }
+
+  function closeUsageModal() {
+    document.getElementById('usageModal').classList.remove('visible');
+    usageItemId = null;
+  }
+
+  function renderUsageSummary(item) {
+    const total = item.totalAmount || item.quantity;
+    const remaining = item.quantity;
+    const used = Math.max(0, total - remaining);
+    const pct = total > 0 ? Math.round((remaining / total) * 100) : 0;
+    const barColor = pct > 50 ? 'var(--accent-green)' : (pct > 20 ? 'var(--warn)' : 'var(--danger)');
+    const unit = item.unit || 'g';
+
+    document.getElementById('usageSummary').innerHTML = `
+      <div class="summary-item">
+        <div class="summary-val" style="color:var(--danger)">${used}${unit}</div>
+        <div class="summary-label">已使用</div>
+      </div>
+      <div class="summary-item">
+        <div class="summary-val" style="color:${barColor}">${remaining}${unit}</div>
+        <div class="summary-label">剩余</div>
+      </div>
+      <div class="summary-item">
+        <div class="summary-val">${total}${unit}</div>
+        <div class="summary-label">总容量</div>
+      </div>
+      <div class="summary-item">
+        <div class="summary-val">${(item.usageLog || []).length}</div>
+        <div class="summary-label">使用次数</div>
+      </div>`;
+  }
+
+  function renderUsageLog(item) {
+    const log = item.usageLog || [];
+    const list = document.getElementById('usageLogList');
+    if (log.length === 0) {
+      list.innerHTML = '<div style="text-align:center;color:var(--text-muted);padding:20px;font-size:12px">暂无使用记录，开始记录吧</div>';
+      return;
+    }
+    const unit = item.unit || 'g';
+    const sorted = [...log].reverse();
+    list.innerHTML = sorted.map((entry, idx) => `
+      <div class="usage-log-item">
+        <span class="log-date">${entry.date || ''}</span>
+        <span class="log-amount">−${entry.amount}${unit}</span>
+        <span class="log-note">${entry.note || ''}</span>
+        <button class="log-delete" onclick="deleteUsageLog(${item.id}, ${log.length - 1 - idx})" title="删除记录">✕</button>
+      </div>
+    `).join('');
+  }
+
+  function recordUsage() {
+    const item = inventory.find(i => i.id === usageItemId);
+    if (!item) return;
+
+    const amount = parseFloat(document.getElementById('usageAmount').value);
+    if (!amount || amount <= 0) { alert('请输入有效的使用量'); return; }
+    if (amount > item.quantity) { alert('使用量不能超过剩余量'); return; }
+
+    pushHistory('usage-record');
+    const note = document.getElementById('usageNote').value.trim();
+    const now = new Date();
+    const dateStr = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+
+    if (!item.usageLog) item.usageLog = [];
+    item.usageLog.push({ date: dateStr, amount, note });
+    item.quantity = Math.max(0, item.quantity - amount);
+
+    document.getElementById('usageAmount').value = 0;
+    document.getElementById('usageNote').value = '';
+    renderUsageSummary(item);
+    renderUsageLog(item);
     render();
-    showToast('已取消标星');
+    showToast(`已记录使用 ${amount}${item.unit || 'g'}`);
+  }
+
+  function deleteUsageLog(itemId, logIndex) {
+    const item = inventory.find(i => i.id === itemId);
+    if (!item || !item.usageLog) return;
+    const entry = item.usageLog[logIndex];
+    pushHistory('usage-log-delete');
+    item.quantity = Math.min(item.quantity + entry.amount, item.totalAmount || item.quantity + entry.amount);
+    item.usageLog.splice(logIndex, 1);
+    renderUsageSummary(item);
+    renderUsageLog(item);
+    render();
+    showToast('已撤销使用记录');
   }
 
   // ======================== CRUD ========================
   function openModal(id) {
     const modal = document.getElementById('addModal');
     modal.classList.add('visible');
-    document.getElementById('modalTitle').textContent = id ? '✏️ 修改器件' : '➕ 录入新元器件';
+
+    const isToolMode = currentMode === 'tools';
+    document.getElementById('formItemType').style.display = isToolMode ? 'block' : 'none';
+    document.getElementById('formTotalAmount').classList.toggle('hidden', true);
+    document.getElementById('qtyLabel').textContent = isToolMode ? '库存数量' : '当前库存数量';
 
     if (id) {
       editingId = id;
@@ -1741,18 +1387,42 @@
         document.getElementById('itemName').value = item.name || '';
         document.getElementById('itemCategory').value = item.category || '';
         document.getElementById('itemQty').value = item.quantity;
-        document.getElementById('itemPrice').value = item.price || 0;
         document.getElementById('itemImage').value = item.image || '';
         document.getElementById('itemNotes').value = item.notes || '';
+        document.getElementById('itemTotalAmount').value = item.totalAmount || item.quantity;
+        document.getElementById('itemUnit').value = item.unit || 'g';
+        if (isToolMode) {
+          document.getElementById('itemTypeSelect').value = item.itemType === 'consumable' ? 'consumable' : 'tool';
+          if (item.itemType === 'consumable') {
+            document.getElementById('formTotalAmount').classList.remove('hidden');
+          }
+        }
       }
+      document.getElementById('modalTitle').textContent = '✏️ 修改项目';
     } else {
       editingId = null;
       document.getElementById('itemName').value = '';
       document.getElementById('itemCategory').value = '';
       document.getElementById('itemQty').value = 1;
-      document.getElementById('itemPrice').value = 0;
       document.getElementById('itemImage').value = '';
       document.getElementById('itemNotes').value = '';
+      document.getElementById('itemTotalAmount').value = 100;
+      document.getElementById('itemUnit').value = 'g';
+      document.getElementById('formTotalAmount').classList.add('hidden');
+      if (isToolMode) document.getElementById('itemTypeSelect').value = 'tool';
+      document.getElementById('modalTitle').textContent = '➕ 录入新项目';
+    }
+  }
+
+  function toggleConsumableFields() {
+    const isConsumable = document.getElementById('itemTypeSelect').value === 'consumable';
+    document.getElementById('formTotalAmount').classList.toggle('hidden', !isConsumable);
+    if (isConsumable) {
+      document.getElementById('qtyLabel').textContent = '剩余量';
+      document.getElementById('itemQty').setAttribute('placeholder', '当前剩余量');
+    } else {
+      document.getElementById('qtyLabel').textContent = '库存数量';
+      document.getElementById('itemQty').removeAttribute('placeholder');
     }
   }
 
@@ -1765,32 +1435,54 @@
     const name = document.getElementById('itemName').value.trim();
     const category = document.getElementById('itemCategory').value.trim() || '未分类';
     const quantity = Math.max(0, parseInt(document.getElementById('itemQty').value) || 0);
-    const price = parseFloat(document.getElementById('itemPrice').value) || 0;
     const image = document.getElementById('itemImage').value.trim();
     const notes = document.getElementById('itemNotes').value.trim();
 
-    if (!name) { alert('器件型号/名称为必填项！'); return; }
+    if (!name) { alert('名称为必填项！'); return; }
+
+    let itemType;
+    if (currentMode === 'components') {
+      itemType = 'component';
+    } else {
+      itemType = document.getElementById('itemTypeSelect').value;
+    }
+
+    let totalAmount, unit;
+    if (itemType === 'consumable') {
+      totalAmount = parseFloat(document.getElementById('itemTotalAmount').value) || quantity;
+      unit = document.getElementById('itemUnit').value;
+    }
 
     pushHistory(editingId ? 'edit' : 'add');
 
     if (editingId) {
       const item = inventory.find(i => i.id === editingId);
       if (item) {
-        item.name = name;
-        item.category = category;
-        item.quantity = quantity;
-        item.price = price;
-        item.image = image;
-        item.notes = notes;
+        item.name = name; item.category = category; item.quantity = quantity;
+        item.image = image; item.notes = notes;
+        item.itemType = itemType;
+        if (itemType === 'consumable') {
+          item.totalAmount = totalAmount;
+          item.unit = unit;
+          if (!item.usageLog) item.usageLog = [];
+        } else {
+          delete item.totalAmount;
+          delete item.unit;
+          delete item.usageLog;
+        }
       }
     } else {
       const newId = Date.now();
-      inventory.push({ id: newId, name, category, quantity, image, price, notes });
-      currentFilter = category;
+      const newItem = { id: newId, name, category, quantity, image, notes, itemType };
+      if (itemType === 'consumable') {
+        newItem.totalAmount = totalAmount;
+        newItem.unit = unit;
+        newItem.usageLog = [];
+      }
+      inventory.push(newItem);
     }
 
-    closeModal();
-    render();
+    closeModal(); render();
     if (!editingId) showToast('已添加 ' + name);
   }
 
@@ -1812,8 +1504,9 @@
   }
 
   function deleteItem(id) {
-    if (!confirm('确定删除该器件？')) return;
+    if (!confirm('确定删除该项目？')) return;
     pushHistory('delete');
+    const item = inventory.find(i => i.id === id);
     inventory = inventory.filter(i => i.id !== id);
     pinnedIds.delete(id);
     render();
@@ -1839,9 +1532,7 @@
     if (!file.type.startsWith('image/')) { alert('请选择图片文件'); return; }
     if (file.size > 2 * 1024 * 1024) { alert('图片超过 2MB 限制'); return; }
     const reader = new FileReader();
-    reader.onload = function(e) {
-      document.getElementById('itemImage').value = e.target.result;
-    };
+    reader.onload = function(e) { document.getElementById('itemImage').value = e.target.result; };
     reader.readAsDataURL(file);
     event.target.value = '';
   }
@@ -1853,7 +1544,7 @@
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `BOM_Backup_${new Date().toISOString().slice(0, 10)}.json`;
+    a.download = `小宇工作台_Backup_${new Date().toISOString().slice(0, 10)}.json`;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
@@ -1868,16 +1559,17 @@
     reader.onload = function(e) {
       try {
         const parsed = JSON.parse(e.target.result);
-        if (!Array.isArray(parsed)) { alert('非标准元器件 JSON 格式'); return; }
-        parsed.forEach(i => { if (i.price === undefined) i.price = 0; });
+        if (!Array.isArray(parsed)) { alert('非标准 JSON 格式'); return; }
+        parsed.forEach(i => {
+          if (i.itemType === undefined) i.itemType = 'component';
+          if (!i.usageLog && i.itemType === 'consumable') i.usageLog = [];
+        });
         if (!confirm('导入将覆盖本地数据，确定继续？')) return;
         pushHistory('import');
         inventory = parsed;
         render();
         showToast('导入成功');
-      } catch(err) {
-        alert('文件解析错误：' + err.message);
-      }
+      } catch(err) { alert('文件解析错误：' + err.message); }
     };
     reader.readAsText(file);
     event.target.value = '';
@@ -1897,13 +1589,11 @@
     location.reload();
   }
 
-  // ======================== 点击外部关闭弹窗 ========================
-  document.getElementById('addModal').addEventListener('click', function(e) {
-    if (e.target === this) closeModal();
-  });
-
+  // ======================== 弹窗事件 ========================
+  document.getElementById('addModal').addEventListener('click', function(e) { if (e.target === this) closeModal(); });
+  document.getElementById('usageModal').addEventListener('click', function(e) { if (e.target === this) closeUsageModal(); });
   document.addEventListener('keydown', function(e) {
-    if (e.key === 'Escape') closeModal();
+    if (e.key === 'Escape') { closeModal(); closeUsageModal(); }
   });
 
   // ======================== 启动 ========================
